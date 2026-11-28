@@ -5,21 +5,19 @@ const mocks = vi.hoisted(() => ({
   configure: vi.fn(),
   open: vi.fn(),
   createApp: vi.fn(),
-  attach: vi.fn(),
   close: vi.fn(),
   query: vi.fn(),
 }));
 vi.mock('../server/config', () => ({ configuration: mocks.configure }));
 vi.mock('../server/database', () => ({ openDatabase: mocks.open }));
 vi.mock('../server/app', () => ({ createApp: mocks.createApp }));
-vi.mock('@vercel/functions', () => ({ attachDatabasePool: mocks.attach }));
 
 const origin = 'https://sideleaf.example';
 const connection = 'postgresql://synthetic.invalid/sideleaf';
 const pool = { query: mocks.query };
 
-async function entry() {
-  return (await import('../api/index')).default;
+async function entry(options?: Parameters<typeof import('../server/cloud').createCloudHandler>[0]) {
+  return (await import('../server/cloud')).createCloudHandler(options);
 }
 
 beforeEach(() => {
@@ -52,7 +50,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe('Vercel cloud entry', () => {
+describe('cloud entry', () => {
   it.each([
     ['NODE_ENV', 'development'],
     ['DATABASE_URL', ''],
@@ -81,8 +79,10 @@ describe('Vercel cloud entry', () => {
     );
     const responses = await Promise.all(requests);
     expect(mocks.configure).toHaveBeenCalledTimes(1);
-    expect(mocks.open).toHaveBeenCalledExactlyOnceWith(connection, undefined, { migrate: false });
-    expect(mocks.attach).toHaveBeenCalledExactlyOnceWith(pool);
+    expect(mocks.open).toHaveBeenCalledExactlyOnceWith(connection, undefined, {
+      migrate: false,
+      password: undefined,
+    });
     expect(mocks.query).toHaveBeenCalledExactlyOnceWith('SELECT id FROM auth_user LIMIT 0');
     expect(await responses[0].json()).toEqual({
       path: '/api/echo/nested',
@@ -113,7 +113,6 @@ describe('Vercel cloud entry', () => {
     const handler = await entry();
     expect((await handler.fetch(new Request(`${origin}/api/health`))).status).toBe(503);
     expect(mocks.close).toHaveBeenCalledTimes(1);
-    expect(mocks.attach).not.toHaveBeenCalled();
     expect((await handler.fetch(new Request(`${origin}/api/echo/nested`))).status).toBe(200);
   });
 
@@ -129,13 +128,43 @@ describe('Vercel cloud entry', () => {
     expect(JSON.stringify(vi.mocked(console.error).mock.calls)).not.toContain(privateMessage);
     expect(mocks.close).toHaveBeenCalledTimes(1);
     expect(mocks.createApp).not.toHaveBeenCalled();
-    expect(mocks.attach).not.toHaveBeenCalled();
 
     const recovered = await handler.fetch(new Request(`${origin}/api/echo/nested`));
     expect(recovered.status).toBe(200);
     expect(mocks.open).toHaveBeenCalledTimes(2);
     expect(mocks.query).toHaveBeenCalledTimes(2);
-    expect(mocks.attach).toHaveBeenCalledExactlyOnceWith(pool);
+  });
+
+  it('loads hosted settings before configuration and passes a database credential source', async () => {
+    const order: string[] = [];
+    const password = async () => 'synthetic-token';
+    mocks.configure.mockImplementation(async () => {
+      order.push('configure');
+      return { production: true, origin };
+    });
+    const handler = await entry({
+      prepare: async () => void order.push('prepare'),
+      databasePassword: () => password,
+    });
+    expect((await handler.fetch(new Request(`${origin}/api/echo/nested`))).status).toBe(200);
+    expect(order).toEqual(['prepare', 'configure']);
+    expect(mocks.open).toHaveBeenCalledExactlyOnceWith(connection, undefined, {
+      migrate: false,
+      password,
+    });
+  });
+
+  it('answers 503 and retries when hosted settings cannot be loaded', async () => {
+    const prepare = vi
+      .fn<() => Promise<void>>()
+      .mockRejectedValueOnce(new Error('arn:aws:secretsmanager:private'))
+      .mockResolvedValue(undefined);
+    const handler = await entry({ prepare });
+    const failed = await handler.fetch(new Request(`${origin}/api/health`));
+    expect(failed.status).toBe(503);
+    expect(JSON.stringify(vi.mocked(console.error).mock.calls)).not.toContain('secretsmanager');
+    expect(mocks.open).not.toHaveBeenCalled();
+    expect((await handler.fetch(new Request(`${origin}/api/echo/nested`))).status).toBe(200);
   });
 
   it('returns JSON for an unknown API path without serving the web shell', async () => {

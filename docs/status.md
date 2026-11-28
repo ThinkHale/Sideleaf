@@ -1,6 +1,16 @@
 # Implementation status
 
-Updated September 22, 2026. Sideleaf's authenticated notebook beta is hosted at [sideleaf.vercel.app](https://sideleaf.vercel.app). Browser live transcription passed an earlier hosted Chromium test using synthetic microphone input, the real OpenAI service and actual Supabase persistence. Native build `8` targets iPhone and iPad on iOS/iPadOS 26 or later under the registered `com.thinkhale.sideleaf` identifier, and adds a WidgetKit extension and a watchOS companion. It rebuilds the app around the meeting itself: a deterministic on-device engine offers follow-up questions and next steps while the conversation runs, and a recap turns what the person keeps into anchored marks on a page. Build `8` was written in a Linux session with no Swift toolchain, Xcode, simulator or device. Xcode Cloud build 14 has since compiled and archived it cleanly, so the code builds for iOS 26 and watchOS 26 and produces the intended bundle layout; that build then **failed at export because the widget and watch bundle identifiers and the `group.com.thinkhale.sideleaf` App Group are not registered with Apple**, which also blocks the previously exportable iPhone app. **No test has executed and no build has run**: every claim about behavior below describes intent and source. Build `7` remains the last compile-validated build; it added versioned Terms acceptance, hardened the audio-engine tap lifecycle, and removed the Swift 6 main-actor isolation trap from AVFoundation's real-time microphone callback. Stripe credentials and a real sandbox purchase are still pending. XCTest execution, simulator runtime, and physical-device microphone behavior remain separate verification work.
+## Hosting move to AWS, November 28, 2026
+
+The repository now deploys to AWS instead of Vercel and Supabase: CloudFront and S3 for the web app, a streaming Lambda function for the API, RDS PostgreSQL with IAM sign-in for data, Secrets Manager for credentials, and EventBridge Scheduler with a watchdog function for capture supervision. The Vercel configuration, the Supabase migrations and the pg_cron watchdog have been removed from the source tree. See [deploy/aws](../deploy/aws/README.md).
+
+- **Done and tested locally:** the function bundles, CloudFront guard, secret and origin loading, IAM token signing, hosted migration, restricted runtime role and transactional data copy. 172 Vitest tests pass across 18 files, and the 16 browser end-to-end tests and the built-PWA test pass locally. The built API bundle passed an end-to-end account flow against a local PostgreSQL 16 server with verified TLS, and the CloudFormation template passes `cfn-lint` with warnings only.
+- **Not done:** the stack has not been created in an AWS account. Nothing below has been repeated on AWS. Data has not been copied. The beta at [sideleaf.vercel.app](https://sideleaf.vercel.app) still runs on the previous hosting until the cutover is carried out.
+- **Follows the cutover:** the native `NativeAPI.origin` constant, the Stripe webhook endpoint and the Privacy Notice's list of hosting providers still name the previous origin and providers.
+
+Everything from here down was last updated September 22, 2026, and its hosted evidence describes the previous Vercel and Supabase deployment.
+
+Sideleaf's authenticated notebook beta is hosted at [sideleaf.vercel.app](https://sideleaf.vercel.app). Browser live transcription passed an earlier hosted Chromium test using synthetic microphone input, the real OpenAI service and actual Supabase persistence. Native build `8` targets iPhone and iPad on iOS/iPadOS 26 or later under the registered `com.thinkhale.sideleaf` identifier, and adds a WidgetKit extension and a watchOS companion. It rebuilds the app around the meeting itself: a deterministic on-device engine offers follow-up questions and next steps while the conversation runs, and a recap turns what the person keeps into anchored marks on a page. Build `8` was written in a Linux session with no Swift toolchain, Xcode, simulator or device. Xcode Cloud build 14 has since compiled and archived it cleanly, so the code builds for iOS 26 and watchOS 26 and produces the intended bundle layout; that build then **failed at export because the widget and watch bundle identifiers and the `group.com.thinkhale.sideleaf` App Group are not registered with Apple**, which also blocks the previously exportable iPhone app. **No test has executed and no build has run**: every claim about behavior below describes intent and source. Build `7` remains the last compile-validated build; it added versioned Terms acceptance, hardened the audio-engine tap lifecycle, and removed the Swift 6 main-actor isolation trap from AVFoundation's real-time microphone callback. Stripe credentials and a real sandbox purchase are still pending. XCTest execution, simulator runtime, and physical-device microphone behavior remain separate verification work.
 
 ## Implemented product behavior
 
@@ -21,7 +31,7 @@ Updated September 22, 2026. Sideleaf's authenticated notebook beta is hosted at 
 
 Connected transcription time includes brief setup after the provider connection becomes available. Paused time is excluded. Sideleaf saves text rather than audio recordings; there is no audio playback, audio file, audio Storage bucket or offline audio upload queue. See [live capture](live-capture.md), [billing](billing.md) and [audio privacy](privacy.md) for the exact boundaries.
 
-## Hosted services and migrations
+## Hosted services and migrations (previous hosting)
 
 The owner's selected Vercel Sideleaf project hosts both the Vite frontend and Hono Node API and is linked to [ThinkHale/Sideleaf](https://github.com/ThinkHale/Sideleaf). Better Auth owns accounts and sessions; Supabase provides PostgreSQL. Email/password login is explicitly enabled for this beta. The backend can issue a signed Better Auth bearer for native API calls while browser sessions continue to use cookies. Google OAuth remains optional and unverified.
 
@@ -81,11 +91,11 @@ The backend and UI are implemented. No real Stripe sandbox checkout, webhook end
 ## Remaining product work
 
 - Add email verification delivery and password recovery.
-- Isolate preview/production databases and credentials; retest hosted offline recovery and cross-instance behavior as part of the next release validation.
+- Create the AWS stack, repeat the hosted checks there and carry out the cutover in [deploy/aws](../deploy/aws/README.md); retest hosted offline recovery and cross-instance behavior as part of the next release validation.
 - Complete the remaining physical-device, repeated long-session and Stripe checks above and review customer-facing retention, participant-permission, backup and deletion disclosures.
 - Build coaching, source-grounded suggestions, structured summaries, actions and unsent follow-up drafts. The present transcription path does not implement those features.
 - Extend semantic marking to transcript revisions and define targeted redaction across current data and history.
-- Add private Supabase Storage endpoints for permitted PencilKit artifacts and attachments with ownership, retention and deletion verification. Audio storage is excluded.
+- Add private S3 storage endpoints for permitted PencilKit artifacts and attachments with ownership, retention and deletion verification. Audio storage is excluded.
 - Validate the proposed Pro economics and operating costs. Add pagination, server-side search and history-management policies before scaling large libraries.
 - Complete native signing and App Store upload validation, and execute the compiled anchor tests on booted iPhone and iPad simulators.
 - Compile build `8` on a Mac and run its unit tests. `MeetingIntelligenceTests`, `MeetingDatesTests` and `MeetingRecapTests` cover the cue rules, the date resolver and the invariant that every saved mark anchors to the exact words that were said, but no test has executed.

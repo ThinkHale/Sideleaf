@@ -1,107 +1,113 @@
 # Hosting and secrets for Sideleaf
 
-Updated September 8, 2026. Sideleaf's authenticated notebook beta is hosted at [sideleaf.vercel.app](https://sideleaf.vercel.app). The Vercel Sideleaf project is linked to [ThinkHale/Sideleaf](https://github.com/ThinkHale/Sideleaf), and Supabase project `qhgzilyanroqomafhybg` hosts the private application database. Browser capture passed a hosted test with synthetic microphone input, real OpenAI transcription and Supabase persistence. Stripe billing is implemented, with sandbox credentials/testing still pending. Current evidence is recorded in [status.md](status.md).
+Updated November 28, 2026. Hosting is moving from Vercel and Supabase to AWS. The AWS deployment is one CloudFormation stack, defined and locally tested but **not yet provisioned**; setup, cost, security posture and the cutover steps are in [deploy/aws/README.md](../deploy/aws/README.md). Until the cutover, the beta at [sideleaf.vercel.app](https://sideleaf.vercel.app) keeps running on the previous hosting. Stripe billing is implemented, with sandbox credentials/testing still pending. Current evidence is recorded in [status.md](status.md).
 
 ## One shared backend
 
-Vercel hosts the built React web app and the Node/Hono API. Supabase hosts PostgreSQL; Better Auth owns Sideleaf accounts and sessions. The web app uses same-origin `/api/*` routes. Browser microphone audio connects directly to OpenAI over WebRTC, while the server authorizes the session and observes final transcript events. The native app uses the same authenticated HTTPS API for sign-in and revision-based text/mark/transcript synchronization.
+CloudFront serves the built React web app from S3 and forwards `/api/*` to the Node/Hono API on Lambda. Amazon RDS hosts PostgreSQL; Better Auth owns Sideleaf accounts and sessions. The web app uses same-origin `/api/*` routes. Browser microphone audio connects directly to OpenAI over WebRTC, while the server authorizes the session and observes final transcript events. The native app uses the same authenticated HTTPS API for sign-in and revision-based text/mark/transcript synchronization.
 
 ```mermaid
 flowchart LR
-  Web[Web app on Vercel] --> API[Hono API on Vercel]
-  Native[iOS and iPadOS sync] --> API
-  Secrets[Vercel server environment] --> API
-  API --> DB[Supabase Postgres]
+  Web[Web app] --> CF[CloudFront]
+  Native[iOS and iPadOS sync] --> CF
+  CF --> S3[S3 web bucket]
+  CF -->|/api with origin secret| API[Hono API on Lambda]
+  Secrets[AWS Secrets Manager] --> API
+  API -->|TLS and IAM token| DB[RDS PostgreSQL]
   Web -->|Microphone WebRTC| AI[OpenAI Realtime]
   API -->|Session setup and text observer| AI
   API -->|Configured web billing| Stripe[Stripe]
-  Cron[Supabase watchdog and Vault] -->|Authenticated cleanup| API
-  API -. planned artifacts .-> Files[Private Supabase Storage]
+  Cron[EventBridge Scheduler and watchdog function] -->|Authenticated cleanup| CF
+  API -. planned artifacts .-> Files[Private S3 storage]
 ```
 
-The browser OpenAI path has passed the hosted synthetic-microphone test described below. Stripe still needs a real sandbox test. The native app is distributed through Apple's tooling and only needs the public API URL and its user's session credentials. Native sign-in, versioned legal acceptance and revision-based synchronization are implemented in build `6`; hosted deployment verification of the accompanying API changes and physical-device runtime testing remain pending. PencilKit ink remains local.
+The browser OpenAI path passed a hosted synthetic-microphone test on the previous hosting and has not been repeated on AWS. Stripe still needs a real sandbox test. The native app is distributed through Apple's tooling and only needs the public API URL and its user's session credentials. PencilKit ink remains local.
 
 ## Components and execution
 
-| Component                | Responsibility and status                                                           |
-| ------------------------ | ----------------------------------------------------------------------------------- |
-| GitHub                   | Source repository and Vercel project linkage                                        |
-| Vercel static output     | Vite build under `dist/web`                                                         |
-| Vercel Node function     | `api/index.ts` initializes Hono for `/api/*`                                        |
-| Supabase Postgres        | 16 private tables for auth, notes, capture, usage, billing and legal acceptance     |
-| Better Auth              | Password hashing, sessions and shared database-backed authentication limits         |
-| Supabase pg_cron/pg_net  | 30-second capture cleanup calls using a Vault-held bearer secret                    |
-| OpenAI                   | `gpt-4o-mini-transcribe` WebRTC, observer and saved text verified September 7, 2026 |
-| Stripe                   | Implemented Checkout, portal, webhooks and entitlements; sandbox setup pending      |
-| Supabase private Storage | Planned editable ink artifacts and permitted attachments                            |
+| Component                     | Responsibility and status                                                       |
+| ----------------------------- | ------------------------------------------------------------------------------- |
+| GitHub                        | Source repository                                                               |
+| S3 and CloudFront             | Vite build under `dist/web`, private to the distribution                        |
+| API Lambda function           | `server/aws/api.ts` initializes Hono for `/api/*` and streams responses         |
+| RDS PostgreSQL                | 16 private tables for auth, notes, capture, usage, billing and legal acceptance |
+| Better Auth                   | Password hashing, sessions and shared database-backed authentication limits     |
+| Scheduler and watchdog Lambda | Capture cleanup calls every 30 seconds with a Secrets Manager bearer secret     |
+| Admin Lambda function         | Schema migration and the one-time data copy, invoked only by the owner          |
+| OpenAI                        | `gpt-4o-mini-transcribe` WebRTC, observer and saved text                        |
+| Stripe                        | Implemented Checkout, portal, webhooks and entitlements; sandbox setup pending  |
+| Private S3 storage            | Planned editable ink artifacts and permitted attachments                        |
 
-The root [vercel.json](../vercel.json) is active and requests a 300-second function duration. Capture intentionally rolls its observer at about 225 seconds, with a disclosed reconnect gap. API responses are not cached by the service worker or CDN. The former [external-proxy template](../deploy/vercel.example.json) is historical and inactive. There is no separate Render service.
+[deploy/aws/template.yaml](../deploy/aws/template.yaml) is the active definition. The API function has a 300-second limit. Capture intentionally rolls its observer at about 225 seconds, with a disclosed reconnect gap. API responses are not cached by the service worker or CloudFront. There is no Vercel project file in the repository any more.
 
-The API reuses one initialization promise and a bounded `pg.Pool` per warm instance, verifies auth-table access, and attaches Vercel's pool lifecycle support. Failed initialization can retry. Supavisor transaction pooling on port 6543 uses unnamed SQL queries. Verified TLS passed using the public Supabase root certificate bundled at `server/certs/supabase-root-2021.crt`. This certificate is public trust material.
+The API reuses one initialization promise and a bounded `pg.Pool` per warm instance and verifies auth-table access. Failed initialization can retry. The connection goes straight to RDS over TLS verified against the public Amazon RDS trust store bundled at `server/certs/aws-rds-global-bundle.pem`. This bundle is public trust material.
 
-The public origin is `https://sideleaf.vercel.app`. `APP_ORIGIN` can pin it, or the server can derive the relevant Vercel environment origin. Cookies, callbacks and mutation-origin checks must agree. Stripe's webhook uses a verified signature instead of browser Origin/session authentication. Watchdog maintenance uses its separate bearer secret.
+The public origin is the distribution's `cloudfront.net` address or a custom domain given as a stack parameter. The stack publishes it as a Systems Manager parameter that the functions read as `APP_ORIGIN`. Cookies, callbacks and mutation-origin checks must agree with it. The function rebuilds every request on that origin after checking CloudFront's origin secret, because a function URL sees its own host name. Stripe's webhook uses a verified signature instead of browser Origin/session authentication. Watchdog maintenance uses its separate bearer secret.
 
-Preview and production currently share the beta database. Either deployment can affect the same accounts and notes. Billing records include their Stripe test/live mode so sandbox purchases cannot grant live entitlements, but that is not full data isolation. Use separate preview data and credentials before wider production use.
+There are no preview deployments. A second stack name creates a fully separate environment, with its own database and secrets. Billing records still include their Stripe test/live mode so sandbox purchases cannot grant live entitlements.
 
 ## Credential locations
 
-Shared credentials belong in the Sideleaf Vercel project's server environment. The API receives them at runtime; they are not copied into browser or native bundles. Environment changes require a new deployment. The watchdog additionally keeps a matching secret in Supabase Vault, referenced by the scheduled SQL rather than embedded as a literal value.
+Secrets live in AWS Secrets Manager. Functions read them when an execution environment starts; they are not stored in function configuration and are not copied into browser or native bundles. A secret can only set the recognised names below, so it cannot redirect the database or change the runtime mode. Non-secret settings are stack parameters. Changing either requires a new deployment.
 
-| Variable                                        | Secret?                   | Location and purpose                                                                 |
-| ----------------------------------------------- | ------------------------- | ------------------------------------------------------------------------------------ |
-| `DATABASE_URL`                                  | Yes                       | Vercel restricted `sideleaf_runtime` connection with verified TLS                    |
-| `BETTER_AUTH_SECRET`                            | Yes                       | Stable Vercel authentication secret, at least 32 random characters                   |
-| `MIGRATION_DATABASE_URL`                        | Yes                       | Administrative migration session only, outside request-serving configuration         |
-| `OPENAI_API_KEY`                                | Yes                       | Vercel server credential for Realtime setup, observer and termination                |
-| `CAPTURE_CRON_SECRET`                           | Yes                       | Vercel maintenance credential, matching Vault secret `sideleaf_capture_cron`         |
-| `CAPTURE_ENABLED`                               | No                        | Explicit capture enable flag, default false                                          |
-| `CAPTURE_WATCHDOG_ENABLED`                      | No                        | Explicit supervisor enable flag, default false; actual freshness is checked at Start |
-| `STRIPE_SECRET_KEY`                             | Yes                       | Server Stripe credential for the configured test/live mode                           |
-| `STRIPE_WEBHOOK_SECRET`                         | Yes                       | Signing secret for the exact Stripe endpoint/environment                             |
-| `STRIPE_PRICE_PRO_MONTHLY`                      | No                        | Server-selected monthly Price ID                                                     |
-| `STRIPE_MODE`                                   | No                        | `test` for sandbox, `live` for production billing                                    |
-| `STRIPE_BILLING_ENABLED`                        | No                        | Explicitly enables purchases only after setup; default false                         |
-| `ENABLE_PASSWORD_AUTH`                          | No                        | Explicit email/password beta opt-in                                                  |
-| `APP_ORIGIN`                                    | No                        | Exact public HTTPS origin or environment-derived value                               |
-| `NODE_ENV`                                      | No                        | `production` for the hosted function                                                 |
-| `FREE_MONTHLY_MINUTES` / `FREE_MEETING_MINUTES` | No                        | Free connected-time limits, default 120/60                                           |
-| `PRO_PRICE_USD`                                 | No                        | Displayed and validated monthly price, default 29                                    |
-| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`     | ID public, secret private | Optional Google login configuration; unverified                                      |
-| `SUPABASE_SECRET_KEY` / `SUPABASE_URL`          | Key private, URL public   | Future private-Storage configuration, not needed by current clients                  |
+| Setting                                         | Secret?          | Location and purpose                                                                  |
+| ----------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------- |
+| `DATABASE_URL`                                  | No               | Set by the stack: host, restricted `sideleaf_runtime` user, verified TLS, no password |
+| Database sign-in                                | Yes, short-lived | 15-minute IAM token signed by the API function for each new connection                |
+| Database administrator password                 | Yes              | Generated and rotated by RDS in Secrets Manager; readable only by the admin function  |
+| `BETTER_AUTH_SECRET`                            | Yes              | Generated by the stack in Secrets Manager, 64 random characters                       |
+| `CAPTURE_CRON_SECRET`                           | Yes              | Generated by the stack; read by both the API and the watchdog function                |
+| `SIDELEAF_ORIGIN_SECRET`                        | Yes              | Generated by the stack; added by CloudFront to every API request and checked by it    |
+| `OPENAI_API_KEY`                                | Yes              | Provider secret, entered by the owner, for Realtime setup, observer and termination   |
+| `STRIPE_SECRET_KEY`                             | Yes              | Provider secret for the configured test/live mode                                     |
+| `STRIPE_WEBHOOK_SECRET`                         | Yes              | Provider secret: signing secret for the exact Stripe endpoint/environment             |
+| `GOOGLE_CLIENT_SECRET`                          | Yes              | Provider secret for optional Google login; unverified                                 |
+| `CAPTURE_ENABLED`                               | No               | Stack parameter `CaptureEnabled`, default false                                       |
+| `CAPTURE_WATCHDOG_ENABLED`                      | No               | Stack parameter `CaptureWatchdogEnabled`, default false; also turns the schedule on   |
+| `STRIPE_PRICE_PRO_MONTHLY`                      | No               | Stack parameter `StripePriceProMonthly`                                               |
+| `STRIPE_MODE`                                   | No               | Stack parameter `StripeMode`: `test` for sandbox, `live` for production billing       |
+| `STRIPE_BILLING_ENABLED`                        | No               | Stack parameter `StripeBillingEnabled`, default false                                 |
+| `ENABLE_PASSWORD_AUTH`                          | No               | Stack parameter `EnablePasswordAuth`, default true for the beta                       |
+| `APP_ORIGIN`                                    | No               | Published by the stack from the distribution address or `DomainName`                  |
+| `FREE_MONTHLY_MINUTES` / `FREE_MEETING_MINUTES` | No               | Stack parameters, default 120/60                                                      |
+| `PRO_PRICE_USD`                                 | No               | Stack parameter `ProPriceUsd`, default 29                                             |
+| `GOOGLE_CLIENT_ID`                              | No               | Stack parameter `GoogleClientId`                                                      |
 
 Do not put shared credentials in `VITE_*`, native configuration files or Xcode build settings. Native Keychain storage is only for the user's bearer and cached account identity. Those device-only records form one session state and are cleared together on sign-out or invalidation. The cached identity selects the correct account-scoped offline pages but does not grant API access. Rotating a provider credential should require updating the backend and redeploying, without rebuilding clients. Hosted Stripe Checkout redirects do not require a browser publishable key.
 
-The configured Windows launchers are `scripts/set-openai-key.cmd` and `scripts/set-stripe-key.cmd`. They prompt with hidden input and pass credentials through Vercel CLI stdin, creating no secret file. The Stripe launcher supports `preview`; the shared `scripts/set-provider-secret.mjs` accepts an explicit target and supports OpenAI, Stripe server and Stripe webhook secrets. Default target is production. Preview credentials must match preview billing mode. The launchers do not create products, publish legal terms, enable charges or prove a working provider integration.
+The Windows launchers are `scripts/set-openai-key.cmd` and `scripts/set-stripe-key.cmd`. They prompt with hidden input and save to the stack's provider secret using the AWS credentials configured on that computer, creating no secret file. The shared `scripts/set-provider-secret.mjs` supports OpenAI, Stripe server, Stripe webhook and Google secrets and accepts a stack name as its second argument. The launchers do not create products, publish legal terms, enable charges or prove a working provider integration.
 
-Stripe CLI 1.50.10 is installed at `%LOCALAPPDATA%\Sideleaf\cli\stripe\stripe.exe`. `scripts/connect-stripe.cmd` opens its browser sign-in for the `sideleaf` profile and keeps CLI configuration at `%LOCALAPPDATA%\Sideleaf\secrets\stripe-cli.toml`, outside the OneDrive checkout. The owner needs to create a Stripe account before signing in; billing activation remains pending. CLI account authorization is separate from Vercel's server key and endpoint signing secret.
+Stripe CLI 1.50.10 is installed at `%LOCALAPPDATA%\Sideleaf\cli\stripe\stripe.exe`. `scripts/connect-stripe.cmd` opens its browser sign-in for the `sideleaf` profile and keeps CLI configuration at `%LOCALAPPDATA%\Sideleaf\secrets\stripe-cli.toml`, outside the OneDrive checkout. The owner needs to create a Stripe account before signing in; billing activation remains pending. CLI account authorization is separate from the server key and endpoint signing secret.
 
-Supabase API keys and PostgreSQL passwords serve different interfaces. Current clients call Sideleaf's API and do not need Supabase Auth or a Supabase SDK. Future privileged Storage credentials remain server-only because they can bypass client RLS boundaries.
+Deploying needs the AWS CLI v2 signed in to the target account. The earlier Vercel and Supabase CLI sign-in launchers have been removed.
 
 ## Database, migrations and watchdog
 
-Hosted tables live in the private `sideleaf` schema, excluded from the Data API. `PUBLIC`, `anon` and `authenticated` have no schema/table access. The runtime login has schema usage and table CRUD, no schema ownership/DDL, and no RLS bypass. Its role-level search path resolves Drizzle tables to `sideleaf`. RLS allows the backend role; Hono and Better Auth enforce per-account ownership.
+Hosted tables live in the private `sideleaf` schema. `PUBLIC` has no schema, table or database access. The runtime login has schema usage and table CRUD, no schema ownership/DDL, and no RLS bypass. Its role-level search path resolves Drizzle tables to `sideleaf`. RLS allows the backend role; Hono and Better Auth enforce per-account ownership.
 
-All eight reviewed files under [supabase/migrations](../supabase/migrations) are applied and migration history is aligned. The original two migrations established notebook/auth storage and restricted the provider RLS helper. Three capture migrations add seven capture/billing tables, install watchdog extensions, and place pg_net under `extensions` with restricted net access. Three legal migrations add immutable versioned acceptance rows, bind each acceptance to a SHA-256 fingerprint of the displayed legal bundle, and restrict RLS policies to SELECT/INSERT for the backend role. The advisor reports only the existing leaked-password warning for unused Supabase Auth. This does not establish a complete security or legal audit.
+The hosted schema is `server/migrations/001_notebook.sql` applied inside the private schema, between `hosted_010_schema.sql` and `hosted_020_access.sql`. Together they establish notebook/auth storage, the seven capture/billing tables, and immutable versioned acceptance rows bound to a SHA-256 fingerprint of the displayed legal bundle, with the backend role limited to SELECT/INSERT on acceptances. Every statement is repeatable, and the admin function runs all three in one transaction on each deploy. This does not establish a complete security or legal audit.
 
-The runtime connection has verified its role, schema and auth table and demonstrated denial of schema creation and anonymous schema use. Production startup runs no migrations. Local development uses PGlite with `server/migrations/001_notebook.sql`; local accounts and drafts are not automatically imported into the hosted database.
+Against a local PostgreSQL 16 server the runtime role resolved its schema and auth table and was denied table creation in either schema, schema creation, extension creation and changes to acceptance rows. Production startup runs no migrations. Local development uses PGlite with `server/migrations/001_notebook.sql`; local accounts and drafts are not automatically imported into the hosted database.
 
-[supabase/capture-watchdog.sql](../supabase/capture-watchdog.sql) schedules cleanup every 30 seconds and removes its cron history after seven days. A Vault reference supplies the maintenance bearer secret. The application role has no cron/net schema privileges. Capture Start requires health within 90 seconds, and unsuccessful or backlogged cleanup does not refresh the healthy timestamp. Timing, metering and rollout checks are detailed in [live-capture.md](live-capture.md).
+[server/aws/watchdog.ts](../server/aws/watchdog.ts) is invoked by EventBridge Scheduler each minute and calls maintenance twice, 30 seconds apart. Its bearer value comes from Secrets Manager. It has no database access. Capture Start requires health within 90 seconds, and unsuccessful or backlogged cleanup does not refresh the healthy timestamp. Timing, metering and rollout checks are detailed in [live-capture.md](live-capture.md).
 
 ## Local development and Mac continuation
 
-Keep real development secrets outside the OneDrive checkout or inject them into the process environment. Local scripts still load repository `.env` when present; an external-secret-file loader is not implemented. Git, Docker and `.vercelignore` exclude local databases, real environment files and generated service metadata. The blank `.env.example` remains trackable. Vercel upload exclusions are separate from Git ignores; the earlier clean deployment manifest was checked.
+Keep real development secrets outside the OneDrive checkout or inject them into the process environment. Local scripts still load repository `.env` when present; an external-secret-file loader is not implemented. Git and Docker exclude local databases, real environment files and generated service metadata. The blank `.env.example` remains trackable. The function bundles contain only bundled server code, the trust store and the migration files.
 
-Continue on the Mac from the same GitHub repository. Node 24 runs the web/API tools. The checked-in native Xcode project opens directly in Xcode 26 or later; `native/project.yml` and XcodeGen maintain its structure, following [native/README.md](../native/README.md). Build `6` targets iPhone and iPad on iOS/iPadOS 26 or later. Complete signing, App Store upload and physical iPhone/iPad testing. Production database, OpenAI and Stripe credentials do not belong in the Xcode project.
+Continue on the Mac from the same GitHub repository. Node 24 runs the web/API tools. The checked-in native Xcode project opens directly in Xcode 26 or later; `native/project.yml` and XcodeGen maintain its structure, following [native/README.md](../native/README.md). Build `6` targets iPhone and iPad on iOS/iPadOS 26 or later. Complete signing, App Store upload and physical iPhone/iPad testing. Production database, AWS, OpenAI and Stripe credentials do not belong in the Xcode project.
 
 ## Verification and outstanding work
 
-The current `npm run check` pass completed the production build and 135 passing Vitest tests across 13 files. Two focused legal-acceptance browser flows passed; the complete browser and built-PWA suites were updated but were not rerun in this pass. A real Supabase integration probe with a fake provider returned 200 for capture start/stop and cleaned its exclusively synthetic records. This confirms the production database adapter path. It does not verify actual OpenAI speech processing.
+The current `npm run check` pass completed the production build and 172 passing Vitest tests across 18 files, including the Lambda entry, the CloudFront guard, secret loading, IAM token signing, the watchdog, the hosted schema and the data copy. The 16 browser end-to-end tests and the built-PWA test also passed locally.
 
-The hosted OpenAI tests passed using `gpt-4o-mini-transcribe` and Chromium synthetic microphone input on September 7, 2026. They verified WebRTC, the server observer/SSE stream, saved transcript text in actual Supabase, Pause with all microphone tracks ended and the server session finalized, one complete approximately 225-second rollover with new saved text, Resume and network-loss cleanup. Synthetic accounts were deleted. Physical microphone, native capture and repeated long-session reliability remain unvalidated. See [status.md](status.md) for the tested deployment and evidence locations.
+For AWS, the built function bundle was driven through a simulated function URL against a local PostgreSQL 16 server with verified TLS: direct calls without the origin secret were refused, and sign-up, secure session cookies, bearer sign-in, origin checks, legal acceptance, notebook writes, watchdog maintenance, account export and account deletion succeeded as the restricted runtime role. The hosted migration ran repeatedly, and the data copy moved 450 pages and their revisions with identical content. **Nothing has been verified in an AWS account**: the stack has not been created, and IAM database sign-in, CloudFront routing, response streaming through CloudFront and the scheduler have not run.
+
+The evidence below this point was gathered on the previous Vercel and Supabase hosting. A real database integration probe with a fake provider returned 200 for capture start/stop and cleaned its exclusively synthetic records. The hosted OpenAI tests passed using `gpt-4o-mini-transcribe` and Chromium synthetic microphone input on September 7, 2026. They verified WebRTC, the server observer/SSE stream, saved transcript text, Pause with all microphone tracks ended and the server session finalized, one complete approximately 225-second rollover with new saved text, Resume and network-loss cleanup. Synthetic accounts were deleted. All of these need repeating on AWS before capture is enabled there. Physical microphone, native capture and repeated long-session reliability remain unvalidated. See [status.md](status.md) for the tested deployment and evidence locations.
 
 Stripe needs credentials, environment-specific Price/webhook/portal configuration and a real sandbox purchase before production activation. See [billing.md](billing.md) for its activation contract.
 
-The earlier hosted notebook passed authentication, persistence, ownership, origins, retry/conflict, exports and deletion, plus desktop/phone UI reload persistence. The earlier built-PWA offline/export and capture UI checks remain evidence but were not rerun in the current pass; hosted offline behavior has not been freshly retested. Build `6` still requires runtime testing. XCTest execution, native runtime, the new hosted deployment, email verification/password recovery, private artifact Storage and cloud coaching remain separate work.
+On the previous hosting, the notebook passed authentication, persistence, ownership, origins, retry/conflict, exports and deletion, plus desktop/phone UI reload persistence. The earlier built-PWA offline/export and capture UI checks remain evidence but were not rerun in the current pass; hosted offline behavior has not been freshly retested. Build `6` still requires runtime testing. XCTest execution, native runtime, the new hosted deployment, email verification/password recovery, private artifact Storage and cloud coaching remain separate work.
 
 The archive sets Boolean `ITSAppUsesNonExemptEncryption = false`, which matches the current native use of operating-system HTTPS and Keychain services and should prevent App Store Connect from asking the standard export-compliance question for every unchanged build. This declaration is the owner's compliance responsibility and must be reviewed again if a dependency or feature adds cryptographic functionality, VPN behavior or encryption beyond exempt operating-system services.
 

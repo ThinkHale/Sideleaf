@@ -1,0 +1,572 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  Sideleaf on AWS. CloudFront serves the web app from S3 and forwards /api/* to
+  a streaming Lambda function. RDS PostgreSQL holds the data, Secrets Manager
+  holds credentials and EventBridge Scheduler drives the capture watchdog.
+
+Parameters:
+  DomainName:
+    Type: String
+    Default: ''
+    Description: Optional custom domain such as notes.example.com. Empty uses the CloudFront address.
+  CertificateArn:
+    Type: String
+    Default: ''
+    Description: ACM certificate in us-east-1 covering DomainName. Required with DomainName.
+  DatabaseInstanceClass:
+    Type: String
+    Default: db.t4g.micro
+  DatabaseStorageGb:
+    Type: Number
+    Default: 20
+    MinValue: 20
+  EnablePasswordAuth:
+    Type: String
+    Default: 'true'
+    AllowedValues: ['true', 'false']
+  CaptureEnabled:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['true', 'false']
+  CaptureWatchdogEnabled:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['true', 'false']
+    Description: Runs the 30-second capture supervisor and lets the API rely on it.
+  StripeMode:
+    Type: String
+    Default: test
+    AllowedValues: [test, live]
+  StripeBillingEnabled:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['true', 'false']
+  StripePriceProMonthly:
+    Type: String
+    Default: ''
+  GoogleClientId:
+    Type: String
+    Default: ''
+  FreeMonthlyMinutes:
+    Type: Number
+    Default: 120
+  FreeMeetingMinutes:
+    Type: Number
+    Default: 60
+  ProPriceUsd:
+    Type: Number
+    Default: 29
+  Cutover:
+    Type: String
+    Default: 'true'
+    AllowedValues: ['true', 'false']
+    Description: Keeps the secret that holds the previous database URL. Set to false once data has moved.
+  ConfigVersion:
+    Type: String
+    Default: '1'
+    Description: Any new value starts fresh function environments, which re-read secrets.
+
+Conditions:
+  HasDomain: !Not [!Equals [!Ref DomainName, '']]
+  WatchdogOn: !Equals [!Ref CaptureWatchdogEnabled, 'true']
+  CutoverOn: !Equals [!Ref Cutover, 'true']
+
+Resources:
+  # ---------------------------------------------------------------- network
+  # The database needs a network of its own. Nothing else lives in it: the
+  # functions run outside it so they can reach OpenAI and Stripe without a NAT
+  # gateway.
+  Network:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.42.0.0/16
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+      Tags: [{ Key: Name, Value: !Ref AWS::StackName }]
+  Gateway:
+    Type: AWS::EC2::InternetGateway
+  GatewayAttachment:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties: { VpcId: !Ref Network, InternetGatewayId: !Ref Gateway }
+  Routes:
+    Type: AWS::EC2::RouteTable
+    Properties: { VpcId: !Ref Network }
+  InternetRoute:
+    Type: AWS::EC2::Route
+    DependsOn: GatewayAttachment
+    Properties:
+      RouteTableId: !Ref Routes
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId: !Ref Gateway
+  SubnetA:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Network
+      CidrBlock: 10.42.0.0/24
+      AvailabilityZone: !Select [0, !GetAZs '']
+  SubnetB:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Network
+      CidrBlock: 10.42.1.0/24
+      AvailabilityZone: !Select [1, !GetAZs '']
+  SubnetARoutes:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties: { SubnetId: !Ref SubnetA, RouteTableId: !Ref Routes }
+  SubnetBRoutes:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties: { SubnetId: !Ref SubnetB, RouteTableId: !Ref Routes }
+
+  # --------------------------------------------------------------- database
+  # The endpoint is reachable from the internet because the functions have no
+  # fixed address to allow. What protects it: TLS is mandatory, the runtime role
+  # has no password and signs in only with a 15-minute IAM token, and the
+  # administrator password is generated, stored and rotated by RDS.
+  DatabaseAccess:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: PostgreSQL over TLS for the Sideleaf functions
+      VpcId: !Ref Network
+      SecurityGroupIngress:
+        - { IpProtocol: tcp, FromPort: 5432, ToPort: 5432, CidrIp: 0.0.0.0/0 }
+  DatabaseSubnets:
+    Type: AWS::RDS::DBSubnetGroup
+    Properties:
+      DBSubnetGroupDescription: Sideleaf database subnets
+      SubnetIds: [!Ref SubnetA, !Ref SubnetB]
+  DatabaseSettings:
+    Type: AWS::RDS::DBParameterGroup
+    Properties:
+      Description: Sideleaf PostgreSQL settings
+      Family: postgres17
+      Parameters:
+        rds.force_ssl: '1'
+  Database:
+    Type: AWS::RDS::DBInstance
+    DependsOn: InternetRoute
+    DeletionPolicy: Snapshot
+    UpdateReplacePolicy: Snapshot
+    Properties:
+      Engine: postgres
+      EngineVersion: '17'
+      AutoMinorVersionUpgrade: true
+      DBInstanceClass: !Ref DatabaseInstanceClass
+      AllocatedStorage: !Ref DatabaseStorageGb
+      StorageType: gp3
+      StorageEncrypted: true
+      DBName: sideleaf
+      MasterUsername: sideleaf_admin
+      ManageMasterUserPassword: true
+      EnableIAMDatabaseAuthentication: true
+      PubliclyAccessible: true
+      VPCSecurityGroups: [!Ref DatabaseAccess]
+      DBSubnetGroupName: !Ref DatabaseSubnets
+      DBParameterGroupName: !Ref DatabaseSettings
+      BackupRetentionPeriod: 7
+      CopyTagsToSnapshot: true
+      DeletionProtection: true
+
+  # ---------------------------------------------------------------- secrets
+  # Each secret is a JSON object of environment names to values.
+  AuthSecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Description: Sideleaf session signing secret
+      GenerateSecretString:
+        SecretStringTemplate: '{}'
+        GenerateStringKey: BETTER_AUTH_SECRET
+        PasswordLength: 64
+        ExcludePunctuation: true
+  WatchdogSecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Description: Sideleaf capture maintenance bearer secret
+      GenerateSecretString:
+        SecretStringTemplate: '{}'
+        GenerateStringKey: CAPTURE_CRON_SECRET
+        PasswordLength: 64
+        ExcludePunctuation: true
+  OriginSecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Description: Header value proving a request reached the API through CloudFront
+      GenerateSecretString:
+        SecretStringTemplate: '{}'
+        GenerateStringKey: SIDELEAF_ORIGIN_SECRET
+        PasswordLength: 64
+        ExcludePunctuation: true
+  ProviderSecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Description: Sideleaf provider credentials, entered by the owner
+      SecretString: '{"OPENAI_API_KEY":"","STRIPE_SECRET_KEY":"","STRIPE_WEBHOOK_SECRET":"","GOOGLE_CLIENT_SECRET":""}'
+  CutoverSecret:
+    Type: AWS::SecretsManager::Secret
+    Condition: CutoverOn
+    Properties:
+      Description: Connection URL of the previous database, needed only while data is moved
+      SecretString: '{"url":""}'
+
+  # -------------------------------------------------------------------- API
+  ApiLogs:
+    Type: AWS::Logs::LogGroup
+    Properties: { RetentionInDays: 14 }
+  ApiRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: api
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt ApiLogs.Arn
+              - Effect: Allow
+                Action: secretsmanager:GetSecretValue
+                Resource: [!Ref AuthSecret, !Ref WatchdogSecret, !Ref OriginSecret, !Ref ProviderSecret]
+              - Effect: Allow
+                Action: ssm:GetParameter
+                Resource: !Sub arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${AWS::StackName}/app-origin
+              # Sign in as the restricted runtime role, and as no other database user.
+              - Effect: Allow
+                Action: rds-db:connect
+                Resource: !Sub arn:${AWS::Partition}:rds-db:${AWS::Region}:${AWS::AccountId}:dbuser:${Database.DbiResourceId}/sideleaf_runtime
+  ApiFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      Description: Sideleaf API
+      Runtime: nodejs24.x
+      Architectures: [arm64]
+      Handler: index.handler
+      Code: ../../dist/lambda/api
+      Role: !GetAtt ApiRole.Arn
+      MemorySize: 1024
+      # A live transcript stream rolls over at about 225 seconds.
+      Timeout: 300
+      LoggingConfig: { LogGroup: !Ref ApiLogs }
+      Environment:
+        Variables:
+          NODE_ENV: production
+          DATABASE_URL: !Sub postgresql://sideleaf_runtime@${Database.Endpoint.Address}:${Database.Endpoint.Port}/sideleaf?sslmode=verify-full&sslrootcert=server/certs/aws-rds-global-bundle.pem
+          DATABASE_IAM_AUTH: 'true'
+          SIDELEAF_SECRET_IDS: !Join [',', [!Ref AuthSecret, !Ref WatchdogSecret, !Ref OriginSecret, !Ref ProviderSecret]]
+          SIDELEAF_ORIGIN_PARAMETER: !Sub /${AWS::StackName}/app-origin
+          SIDELEAF_CONFIG_VERSION: !Ref ConfigVersion
+          ENABLE_PASSWORD_AUTH: !Ref EnablePasswordAuth
+          CAPTURE_ENABLED: !Ref CaptureEnabled
+          CAPTURE_WATCHDOG_ENABLED: !Ref CaptureWatchdogEnabled
+          STRIPE_MODE: !Ref StripeMode
+          STRIPE_BILLING_ENABLED: !Ref StripeBillingEnabled
+          STRIPE_PRICE_PRO_MONTHLY: !Ref StripePriceProMonthly
+          GOOGLE_CLIENT_ID: !Ref GoogleClientId
+          FREE_MONTHLY_MINUTES: !Ref FreeMonthlyMinutes
+          FREE_MEETING_MINUTES: !Ref FreeMeetingMinutes
+          PRO_PRICE_USD: !Ref ProPriceUsd
+  # The URL itself is public. The function refuses any request that does not
+  # carry the origin secret CloudFront adds, so CloudFront is the only way in.
+  ApiUrl:
+    Type: AWS::Lambda::Url
+    Properties:
+      TargetFunctionArn: !GetAtt ApiFunction.Arn
+      AuthType: NONE
+      InvokeMode: RESPONSE_STREAM
+  ApiUrlPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref ApiFunction
+      Action: lambda:InvokeFunctionUrl
+      Principal: '*'
+      FunctionUrlAuthType: NONE
+  ApiUrlInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref ApiFunction
+      Action: lambda:InvokeFunction
+      Principal: '*'
+      InvokedViaFunctionUrl: true
+
+  # ------------------------------------------------------------------ admin
+  # Schema changes and the one-time data copy. Invoked by the owner or the
+  # deploy script, never by a web request. Only this role can read the
+  # database administrator's password.
+  AdminLogs:
+    Type: AWS::Logs::LogGroup
+    Properties: { RetentionInDays: 14 }
+  AdminRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: admin
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt AdminLogs.Arn
+              - Effect: Allow
+                Action: secretsmanager:GetSecretValue
+                Resource:
+                  - !GetAtt Database.MasterUserSecret.SecretArn
+                  - !If [CutoverOn, !Ref CutoverSecret, !Ref AWS::NoValue]
+  AdminFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      Description: Sideleaf database migrations and data cutover
+      Runtime: nodejs24.x
+      Architectures: [arm64]
+      Handler: index.handler
+      Code: ../../dist/lambda/admin
+      Role: !GetAtt AdminRole.Arn
+      MemorySize: 1024
+      Timeout: 900
+      LoggingConfig: { LogGroup: !Ref AdminLogs }
+      Environment:
+        Variables:
+          DATABASE_HOST: !GetAtt Database.Endpoint.Address
+          DATABASE_PORT: !GetAtt Database.Endpoint.Port
+          DATABASE_NAME: sideleaf
+          DATABASE_ADMIN_SECRET_ARN: !GetAtt Database.MasterUserSecret.SecretArn
+          SOURCE_DATABASE_SECRET_ARN: !If [CutoverOn, !Ref CutoverSecret, '']
+
+  # --------------------------------------------------------------- watchdog
+  WatchdogLogs:
+    Type: AWS::Logs::LogGroup
+    Properties: { RetentionInDays: 14 }
+  WatchdogRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: watchdog
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt WatchdogLogs.Arn
+              - Effect: Allow
+                Action: secretsmanager:GetSecretValue
+                Resource: !Ref WatchdogSecret
+              - Effect: Allow
+                Action: ssm:GetParameter
+                Resource: !Sub arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${AWS::StackName}/app-origin
+  WatchdogFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      Description: Calls Sideleaf capture maintenance every 30 seconds
+      Runtime: nodejs24.x
+      Architectures: [arm64]
+      Handler: index.handler
+      Code: ../../dist/lambda/watchdog
+      Role: !GetAtt WatchdogRole.Arn
+      MemorySize: 128
+      Timeout: 75
+      LoggingConfig: { LogGroup: !Ref WatchdogLogs }
+      Environment:
+        Variables:
+          SIDELEAF_SECRET_IDS: !Ref WatchdogSecret
+          SIDELEAF_ORIGIN_PARAMETER: !Sub /${AWS::StackName}/app-origin
+          SIDELEAF_CONFIG_VERSION: !Ref ConfigVersion
+  WatchdogScheduleRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: scheduler.amazonaws.com }
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals: { 'aws:SourceAccount': !Ref AWS::AccountId }
+      Policies:
+        - PolicyName: invoke
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: lambda:InvokeFunction
+                Resource: !GetAtt WatchdogFunction.Arn
+  # The scheduler's finest interval is a minute. Each run makes two
+  # maintenance calls, 30 seconds apart.
+  WatchdogSchedule:
+    Type: AWS::Scheduler::Schedule
+    Properties:
+      Description: Sideleaf capture supervision
+      ScheduleExpression: rate(1 minute)
+      FlexibleTimeWindow: { Mode: 'OFF' }
+      State: !If [WatchdogOn, ENABLED, DISABLED]
+      Target:
+        Arn: !GetAtt WatchdogFunction.Arn
+        RoleArn: !GetAtt WatchdogScheduleRole.Arn
+        RetryPolicy: { MaximumRetryAttempts: 0 }
+
+  # -------------------------------------------------------------------- web
+  WebBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: { SSEAlgorithm: AES256 }
+  WebBucketAccess:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub ${AWS::StackName}-web
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+  WebBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref WebBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: cloudfront.amazonaws.com }
+            Action: s3:GetObject
+            Resource: !Sub ${WebBucket.Arn}/*
+            Condition:
+              StringEquals:
+                'AWS:SourceArn': !Sub arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Distribution}
+  # Routes such as /terms have no file behind them. They all load the app shell.
+  AppShellFunction:
+    Type: AWS::CloudFront::Function
+    Properties:
+      Name: !Sub ${AWS::StackName}-app-shell
+      AutoPublish: true
+      FunctionConfig:
+        Comment: Serve the app shell for paths that are not files
+        Runtime: cloudfront-js-2.0
+      FunctionCode: |
+        function handler(event) {
+          var request = event.request;
+          var name = request.uri.substring(request.uri.lastIndexOf('/') + 1);
+          if (name.indexOf('.') === -1) request.uri = '/index.html';
+          return request;
+        }
+  # The API limits sign-in attempts by address. This records the address
+  # CloudFront saw, replacing anything the caller sent under the same name.
+  ViewerAddressFunction:
+    Type: AWS::CloudFront::Function
+    Properties:
+      Name: !Sub ${AWS::StackName}-viewer-address
+      AutoPublish: true
+      FunctionConfig:
+        Comment: Pass the observed viewer address to the API
+        Runtime: cloudfront-js-2.0
+      FunctionCode: |
+        function handler(event) {
+          var request = event.request;
+          request.headers['x-sideleaf-viewer-ip'] = { value: event.viewer.ip };
+          return request;
+        }
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: !Ref AWS::StackName
+        HttpVersion: http2and3
+        IPV6Enabled: true
+        PriceClass: PriceClass_100
+        DefaultRootObject: index.html
+        Aliases: !If [HasDomain, [!Ref DomainName], !Ref AWS::NoValue]
+        ViewerCertificate: !If
+          - HasDomain
+          - AcmCertificateArn: !Ref CertificateArn
+            SslSupportMethod: sni-only
+            MinimumProtocolVersion: TLSv1.2_2021
+          - CloudFrontDefaultCertificate: true
+        Origins:
+          - Id: web
+            DomainName: !GetAtt WebBucket.RegionalDomainName
+            OriginAccessControlId: !GetAtt WebBucketAccess.Id
+            S3OriginConfig: { OriginAccessIdentity: '' }
+          - Id: api
+            DomainName: !Select [2, !Split ['/', !GetAtt ApiUrl.FunctionUrl]]
+            CustomOriginConfig:
+              OriginProtocolPolicy: https-only
+              OriginSSLProtocols: [TLSv1.2]
+              # The transcript stream sends a heartbeat every 10 seconds.
+              OriginReadTimeout: 60
+            OriginCustomHeaders:
+              - HeaderName: x-sideleaf-origin-secret
+                HeaderValue: !Sub '{{resolve:secretsmanager:${OriginSecret}:SecretString:SIDELEAF_ORIGIN_SECRET}}'
+        DefaultCacheBehavior:
+          TargetOriginId: web
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD]
+          Compress: true
+          # Managed policies: CachingOptimized and SecurityHeadersPolicy.
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+          ResponseHeadersPolicyId: 67f7725c-6f97-4210-82d7-5512b31e9d03
+          FunctionAssociations:
+            - EventType: viewer-request
+              FunctionARN: !GetAtt AppShellFunction.FunctionMetadata.FunctionARN
+        CacheBehaviors:
+          - PathPattern: /api/*
+            TargetOriginId: api
+            ViewerProtocolPolicy: https-only
+            AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+            Compress: false
+            # Managed policies: CachingDisabled and AllViewerExceptHostHeader.
+            CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+            OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac
+            FunctionAssociations:
+              - EventType: viewer-request
+                FunctionARN: !GetAtt ViewerAddressFunction.FunctionMetadata.FunctionARN
+  # The functions read the public origin from here. It cannot be one of their
+  # own settings, because the distribution's address depends on the API function.
+  OriginParameter:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: !Sub /${AWS::StackName}/app-origin
+      Type: String
+      Value: !If [HasDomain, !Sub 'https://${DomainName}', !Sub 'https://${Distribution.DomainName}']
+
+Outputs:
+  AppOrigin:
+    Value: !GetAtt OriginParameter.Value
+  DistributionId:
+    Value: !Ref Distribution
+  DistributionDomainName:
+    Value: !GetAtt Distribution.DomainName
+  WebBucketName:
+    Value: !Ref WebBucket
+  ApiFunctionName:
+    Value: !Ref ApiFunction
+  AdminFunctionName:
+    Value: !Ref AdminFunction
+  WatchdogFunctionName:
+    Value: !Ref WatchdogFunction
+  ProviderSecretArn:
+    Value: !Ref ProviderSecret
+  CutoverSecretArn:
+    Condition: CutoverOn
+    Value: !Ref CutoverSecret
+  DatabaseEndpoint:
+    Value: !GetAtt Database.Endpoint.Address
