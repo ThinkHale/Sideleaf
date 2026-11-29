@@ -2,7 +2,7 @@
 
 This directory defines the whole hosted deployment as one CloudFormation stack. It replaces the earlier Vercel project and Supabase database. OpenAI (transcription) and Stripe (billing) remain external providers.
 
-**Status on November 28, 2026: defined and tested locally, not yet provisioned.** The function bundles, hosted migrations, runtime database role and data copy were exercised against a local PostgreSQL 16 server with verified TLS. Nothing here has run in an AWS account yet, and the live beta at `sideleaf.vercel.app` is unchanged until the cutover below is carried out.
+**Status on November 29, 2026: provisioned and serving, with no user data yet.** The `sideleaf` stack runs in `us-east-1` at [d2sjczbf2z4804.cloudfront.net](https://d2sjczbf2z4804.cloudfront.net). Verified live: static files and app routes through CloudFront, the API through the function URL with IAM database sign-in, refusal of direct function URL calls, a synthetic account's sign-up, Terms acceptance, notebook write, origin check and deletion, the hosted migration, and two successful watchdog maintenance calls. Not yet verified live: live transcription and its event stream (no OpenAI key is stored, and capture and the watchdog schedule are off), Stripe, and the browser test suites against this origin. The data cutover below has not been carried out, so accounts and notes are still on the previous hosting at `sideleaf.vercel.app`.
 
 ## What runs where
 
@@ -49,7 +49,7 @@ Approximate monthly cost for the beta in `us-east-1`, before any free tier: RDS 
 
 ## Deploy
 
-Requirements: Node.js 24, the AWS CLI v2 signed in to the target account, and a default region.
+Requirements: Node.js 24, the AWS CLI v2 signed in to the target account, and a default region. The existing stack was first created through the AWS API with the same template, so `npm run deploy:aws` updates it in place.
 
 ```powershell
 npm ci
@@ -106,6 +106,9 @@ The data copy is one transaction on the new database: either every table arrives
 Things that do not carry over: browser sessions and offline drafts are bound to the old origin, so web users sign in again at the new address. The stack generates a new session signing secret, so native bearers issued by the old deployment stop working and native users sign in again. The Privacy Notice in `shared/legal.ts` still names the previous hosting providers; changing it creates a new Terms version that every account must accept, so it is the owner's decision when to do that.
 
 ## Behavior that differs from the previous hosting
+
+- **Concurrency limit.** A new AWS account allows 10 concurrent Lambda executions in total. Every in-flight request and every open transcript stream uses one. Request an increase of the Lambda concurrent executions quota in Service Quotas before opening the beta to more than a few simultaneous users.
+- **Cold starts.** The first request to a new function environment took about 9 seconds in the first live check, and later requests about half a second. Bundle minification and provisioned concurrency are the available remedies if this matters.
 
 - **Disconnects during a live transcript stream.** A function URL does not tell the function that the browser went away. The stream loop then ends at the next state change, lease expiry or the 225-second rollover instead of immediately. Session cleanup, metering and the watchdog are unaffected.
 - **Database connections across pauses.** Lambda freezes an idle environment, so pooled connections can go stale. Each request yields once before touching the database so the pool's overdue idle timers retire them first. Connections are reused within a burst and reopened after a pause.

@@ -2,7 +2,8 @@
 // self-contained directory that CloudFormation packaging can zip as is.
 import { build } from 'esbuild';
 import { existsSync } from 'node:fs';
-import { cp, mkdir, rm } from 'node:fs/promises';
+import { isBuiltin } from 'node:module';
+import { cp, mkdir, readFile, rm } from 'node:fs/promises';
 
 const out = 'dist/lambda';
 await rm(out, { recursive: true, force: true });
@@ -22,6 +23,7 @@ for (const name of ['api', 'admin', 'watchdog']) {
     // The embedded development database and optional native drivers never run here.
     external: [
       '@electric-sql/pglite',
+      'drizzle-orm/pglite',
       'proper-lockfile',
       'pg-native',
       'bufferutil',
@@ -30,6 +32,17 @@ for (const name of ['api', 'admin', 'watchdog']) {
     legalComments: 'none',
     logLevel: 'warning',
   });
+}
+
+// Lambda has no node_modules. A package left as a top-level import would stop
+// the function from loading at all, so only Node's own modules may appear there.
+for (const name of ['api', 'admin', 'watchdog']) {
+  const code = await readFile(`${out}/${name}/index.mjs`, 'utf8');
+  const missing = [...code.matchAll(/^import\b[^;]*?\bfrom\s*["']([^"']+)["']/gm)]
+    .map((match) => match[1])
+    .filter((source) => !isBuiltin(source));
+  if (missing.length)
+    throw new Error(`The ${name} bundle imports unbundled packages: ${missing.join(', ')}`);
 }
 
 const certificate = 'server/certs/aws-rds-global-bundle.pem';
