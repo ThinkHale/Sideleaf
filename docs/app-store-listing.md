@@ -55,9 +55,9 @@ To try it: sign in with the demo account and accept the Terms. Open the Meeting 
 
 Background audio: a meeting the person has started keeps transcribing when the screen locks or they switch apps. The microphone is used only between starting and ending a meeting. Meeting audio is processed in memory and is never saved or uploaded.
 
-Voice profile: optional, in Settings under "Your voice". It is about 25 seconds of speech kept only on the device, used to tell the person's own next steps from other people's. It can be deleted on the same screen. A speech model is downloaded the first time it is used.
+Voice profile: optional, on the Account & Sync screen under "Your voice". It is about 25 seconds of speech kept only on the device, used to tell the person's own next steps from other people's. It can be deleted on the same screen. A speech model is downloaded the first time it is used.
 
-Account deletion is in the app's account settings. The app sells nothing.
+Account deletion is on the Account & Sync screen. The app sells nothing.
 
 ## App Privacy answers
 
