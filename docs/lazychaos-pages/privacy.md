@@ -5,7 +5,7 @@
 
 # Sideleaf Privacy Policy
 
-Effective December 15, 2026
+Effective December 16, 2026
 
 Sideleaf is made by LazyChaos LLC, an Illinois limited liability company ("we", "us"). This policy explains what information the app and website handle and why. The short version: meeting audio in the iPhone and iPad app never leaves your device, we do not sell your information, and you can delete your account and its data at any time.
 

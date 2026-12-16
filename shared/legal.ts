@@ -1,14 +1,14 @@
 import { z } from 'zod';
 
-export const CURRENT_TERMS_VERSION = '2026-12-15.1';
-export const TERMS_EFFECTIVE_AT = '2026-12-15';
+export const CURRENT_TERMS_VERSION = '2026-12-16.1';
+export const TERMS_EFFECTIVE_AT = '2026-12-16';
 export const TERMS_PATH = '/terms';
 export const PRIVACY_PATH = '/privacy';
 export const SUPPORT_EMAIL = 'support@lazychaos.com';
 // SHA-256 of the canonical JSON bundle asserted in tests/legal.test.ts. The server stores this
 // fingerprint with each acceptance so the accepted copy remains identifiable after later updates.
 export const CURRENT_LEGAL_BUNDLE_SHA256 =
-  'e8d34a596198dadbaa9225d49aa63669d0a4e9cf808b988bd5effb6f7c3ae338';
+  '7cb2712baffbb908a7aeb4d5e376601cdca6aa856b9f51c48939adffd53fb09c';
 
 export const RECORDING_LAW_ACKNOWLEDGEMENT =
   'I understand that laws governing recording and transcription vary by jurisdiction and circumstance. I am responsible for determining which requirements apply, informing participants, obtaining any required consent, and using Sideleaf lawfully.';
@@ -26,7 +26,7 @@ export const TERMS_SECTIONS: readonly LegalSection[] = [
   {
     heading: '1. Agreement to these Terms',
     paragraphs: [
-      'These Terms of Service govern your access to and use of Sideleaf, a service operated by ThinkHale. By creating an account, selecting the acceptance controls, or using Sideleaf, you agree to these Terms. If you do not agree, do not create an account or use the service.',
+      'These Terms of Service govern your access to and use of Sideleaf, a service operated by LazyChaos LLC, an Illinois limited liability company. By creating an account, selecting the acceptance controls, or using Sideleaf, you agree to these Terms. If you do not agree, do not create an account or use the service.',
       'Sideleaf may present an updated version of these Terms for acceptance when material changes are made. The version and effective date shown with the Terms identify the agreement you accepted.',
     ],
   },
@@ -39,7 +39,7 @@ export const TERMS_SECTIONS: readonly LegalSection[] = [
   {
     heading: '3. Your notes and transcripts',
     paragraphs: [
-      'You retain ownership of the notes, transcript text, and other content you submit to Sideleaf. You give ThinkHale a limited license to host, process, transmit, reproduce, and format that content only as needed to operate, secure, support, and improve the service.',
+      'You retain ownership of the notes, transcript text, and other content you submit to Sideleaf. You give LazyChaos LLC a limited license to host, process, transmit, reproduce, and format that content only as needed to operate, secure, support, and improve the service.',
       'You represent that you have the rights and permissions needed to provide content to Sideleaf. You are responsible for reviewing transcript text for errors before relying on it.',
     ],
   },
@@ -88,19 +88,19 @@ export const TERMS_SECTIONS: readonly LegalSection[] = [
   {
     heading: '10. Disclaimers',
     paragraphs: [
-      'To the fullest extent permitted by law, Sideleaf is provided “as is” and “as available.” ThinkHale disclaims implied warranties, including merchantability, fitness for a particular purpose, title, and non-infringement. We do not promise that Sideleaf will be uninterrupted, error-free, secure, or suitable for legal, medical, employment, financial, or other professional decisions. Some jurisdictions do not allow certain disclaimers, so parts of this section may not apply to you.',
+      'To the fullest extent permitted by law, Sideleaf is provided “as is” and “as available.” LazyChaos LLC disclaims implied warranties, including merchantability, fitness for a particular purpose, title, and non-infringement. We do not promise that Sideleaf will be uninterrupted, error-free, secure, or suitable for legal, medical, employment, financial, or other professional decisions. Some jurisdictions do not allow certain disclaimers, so parts of this section may not apply to you.',
     ],
   },
   {
     heading: '11. Limitation of liability',
     paragraphs: [
-      'To the fullest extent permitted by law, ThinkHale and its service providers will not be liable for indirect, incidental, special, consequential, exemplary, or punitive damages, or for lost profits, revenue, data, goodwill, or business interruption arising from Sideleaf. ThinkHale’s total liability for claims relating to Sideleaf will not exceed the greater of the amount you paid for Sideleaf during the 12 months before the event giving rise to the claim or 100 US dollars. These limits do not apply where prohibited by law.',
+      'To the fullest extent permitted by law, LazyChaos LLC and its service providers will not be liable for indirect, incidental, special, consequential, exemplary, or punitive damages, or for lost profits, revenue, data, goodwill, or business interruption arising from Sideleaf. LazyChaos LLC’s total liability for claims relating to Sideleaf will not exceed the greater of the amount you paid for Sideleaf during the 12 months before the event giving rise to the claim or 100 US dollars. These limits do not apply where prohibited by law.',
     ],
   },
   {
     heading: '12. General terms',
     paragraphs: [
-      'If a provision of these Terms is unenforceable, it will be limited to the minimum extent necessary and the remaining provisions will continue in effect. A failure to enforce a provision is not a waiver. You may not transfer these Terms without our consent; ThinkHale may transfer them as part of a reorganization, financing, merger, acquisition, or sale of assets. These Terms and the documents they incorporate are the entire agreement about Sideleaf unless a separate written agreement applies.',
+      'If a provision of these Terms is unenforceable, it will be limited to the minimum extent necessary and the remaining provisions will continue in effect. A failure to enforce a provision is not a waiver. You may not transfer these Terms without our consent; LazyChaos LLC may transfer them as part of a reorganization, financing, merger, acquisition, or sale of assets. These Terms and the documents they incorporate are the entire agreement about Sideleaf unless a separate written agreement applies.',
     ],
   },
 ];
