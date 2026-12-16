@@ -681,9 +681,13 @@ struct CueCardView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             if cue.carriesWork, cue.attributionSource == .assumed {
-                Text("Assumed yours. Tap Yours to move it to them.")
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
+                Text(
+                    cue.owedBy == .other
+                        ? "Assumed theirs. Tap Theirs to make it yours."
+                        : "Assumed yours. Tap Yours to move it to them."
+                )
+                .font(.caption2)
+                .foregroundStyle(.secondary)
             }
             HStack(spacing: 8) {
                 if cue.carriesWork {
