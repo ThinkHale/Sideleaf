@@ -58,6 +58,33 @@ describe('cloud database startup boundaries', () => {
     await database.close();
   });
 
+  it('uses the connection URL as given when no credential source is supplied', async () => {
+    await (await openDatabase(connection)).close();
+    expect(calls.pool).toHaveBeenCalledWith(
+      expect.objectContaining({ connectionString: connection }),
+    );
+  });
+
+  it('keeps verified TLS and takes each password from a supplied credential source', async () => {
+    const password = async () => 'synthetic-token';
+    await (
+      await openDatabase(
+        'postgresql://sideleaf_runtime@synthetic.invalid:5432/sideleaf?sslmode=verify-full',
+        undefined,
+        { password },
+      )
+    ).close();
+    const options = calls.pool.mock.calls[0][0] as Record<string, unknown>;
+    expect(options).toMatchObject({
+      host: 'synthetic.invalid',
+      user: 'sideleaf_runtime',
+      database: 'sideleaf',
+      password,
+    });
+    expect(options.connectionString).toBeUndefined();
+    expect(options.ssl).toBeTruthy();
+  });
+
   it('releases the pool when an explicit migration fails', async () => {
     calls.query.mockRejectedValueOnce(new Error('Synthetic migration failure'));
     await expect(openDatabase(connection, undefined, { migrate: true })).rejects.toThrow(

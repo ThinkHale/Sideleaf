@@ -1,10 +1,9 @@
-import { PGlite } from '@electric-sql/pglite';
-import { drizzle, type PgliteDatabase } from 'drizzle-orm/pglite';
+import type { PgliteDatabase } from 'drizzle-orm/pglite';
 import { drizzle as postgresDrizzle } from 'drizzle-orm/node-postgres';
 import pg from 'pg';
+import { parse } from 'pg-connection-string';
 import { readFile, mkdir, rm } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
-import lockfile from 'proper-lockfile';
 import * as schema from './schema.js';
 import { appDataDirectory } from './paths.js';
 
@@ -12,7 +11,12 @@ export type Database = PgliteDatabase<typeof schema>;
 export async function openDatabase(
   connection?: string,
   directory = join(appDataDirectory, 'database'),
-  options: { migrate?: boolean } = {},
+  options: {
+    migrate?: boolean;
+    // Supplies a short-lived credential for each new connection, such as an
+    // RDS IAM token. The connection URL then carries no password at all.
+    password?: () => Promise<string>;
+  } = {},
 ) {
   const production = process.env.NODE_ENV === 'production';
   if (production && !connection)
@@ -39,7 +43,11 @@ export async function openDatabase(
         );
     }
     const pool = new pg.Pool({
-      connectionString: connection,
+      // node-postgres lets URL fields override explicit ones, so a password
+      // callback only takes effect when the URL is parsed here first.
+      ...(options.password
+        ? { ...(parse(connection) as pg.PoolConfig), password: options.password }
+        : { connectionString: connection }),
       max: 5,
       idleTimeoutMillis: 5000,
       connectionTimeoutMillis: 10000,
@@ -61,6 +69,13 @@ export async function openDatabase(
       throw error;
     }
   }
+  // The embedded database is a development tool. Loading it on demand keeps
+  // its WebAssembly runtime out of the hosted function bundle.
+  const [{ PGlite }, { drizzle }, { default: lockfile }] = await Promise.all([
+    import('@electric-sql/pglite'),
+    import('drizzle-orm/pglite'),
+    import('proper-lockfile'),
+  ]);
   let release: (() => Promise<void>) | undefined;
   if (directory !== ':memory:') {
     const target = resolve(directory);

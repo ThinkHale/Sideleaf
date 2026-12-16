@@ -1,6 +1,7 @@
 /**
  * Opt-in production smoke test. Uses Chromium's synthetic audio device only.
- * Required: SIDELEAF_LIVE_TEST=true and SIDELEAF_TEST_AUDIO=/absolute/synthetic.wav
+ * Required: SIDELEAF_LIVE_TEST=true, SIDELEAF_ORIGIN=https://the-deployed-origin and
+ * SIDELEAF_TEST_AUDIO=/absolute/synthetic.wav
  * Optional: SIDELEAF_EXPECT_TRANSCRIPT, SIDELEAF_TEST_DISCONNECT=true,
  * SIDELEAF_TEST_ROLLOVER=true (waits for the real 225-second server rollover)
  * No API keys, passwords, cookies, or browser storage state are written to disk.
@@ -11,12 +12,16 @@ import { mkdir, open, realpath, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-const origin = 'https://sideleaf.vercel.app';
+const origin = (process.env.SIDELEAF_ORIGIN || '').replace(/\/+$/, '');
 const activeStates = new Set(['starting', 'live', 'stopping']);
 
 if (process.env.SIDELEAF_LIVE_TEST !== 'true') {
   console.log('Live capture smoke test skipped. Explicit SIDELEAF_LIVE_TEST=true is required.');
   process.exit(0);
+}
+if (!origin.startsWith('https://')) {
+  console.error('Set SIDELEAF_ORIGIN to the deployed HTTPS origin before running this check.');
+  process.exit(1);
 }
 
 const suppliedAudio = process.env.SIDELEAF_TEST_AUDIO;

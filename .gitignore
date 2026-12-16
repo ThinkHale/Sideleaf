@@ -13,6 +13,3 @@ native/**/DerivedData/
 native/**/*.xcuserstate
 native/**/xcuserdata/
 native/**/*.xcuserdatad/
-.vercel/
-supabase/.temp/
-supabase/.branches/
