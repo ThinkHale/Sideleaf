@@ -16,6 +16,7 @@ protocol NativeAPIProviding: Sendable {
     func restoreSession() async throws -> CloudIdentity?
     func signIn(email: String, password: String) async throws -> CloudIdentity
     func createAccount(name: String, email: String, password: String) async throws -> CloudIdentity
+    func requestPasswordReset(email: String) async throws
     func legalStatus() async throws -> CloudLegalStatus
     func acceptLegal(termsVersion: String) async throws -> CloudLegalStatus
     func signOut() async throws
@@ -68,7 +69,7 @@ enum NativeAPIError: Error, LocalizedError, Sendable {
 }
 
 actor NativeAPI: NativeAPIProviding {
-    static let origin = URL(string: "https://sideleaf.vercel.app")!
+    static let origin = URL(string: "https://d2sjczbf2z4804.cloudfront.net")!
 
     private enum Authentication {
         case none
@@ -245,6 +246,18 @@ actor NativeAPI: NativeAPIProviding {
         }
         authenticationGeneration &+= 1
         return identity
+    }
+
+    /// The server answers the same way whether or not the address has an
+    /// account, so this confirms that the request arrived and nothing more.
+    func requestPasswordReset(email: String) async throws {
+        let payload = try await send(
+            path: "auth/request-password-reset",
+            method: "POST",
+            body: try encoded(["email": email]),
+            authentication: .none
+        )
+        try requireSuccess(payload, authenticationAttempt: true)
     }
 
     func legalStatus() async throws -> CloudLegalStatus {

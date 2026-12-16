@@ -6,8 +6,12 @@ The repository now deploys to AWS instead of Vercel and Supabase: CloudFront and
 
 - **Done and tested locally:** the function bundles, CloudFront guard, secret and origin loading, IAM token signing, hosted migration, restricted runtime role and transactional data copy. 172 Vitest tests pass across 18 files, and the 16 browser end-to-end tests and the built-PWA test pass locally. The built API bundle passed an end-to-end account flow against a local PostgreSQL 16 server with verified TLS, and the CloudFormation template passes `cfn-lint` with warnings only.
 - **Provisioned November 29, 2026:** the `sideleaf` stack runs in `us-east-1` at [d2sjczbf2z4804.cloudfront.net](https://d2sjczbf2z4804.cloudfront.net) on PostgreSQL 17.9. Live checks passed for static files and app routes, the API with IAM database sign-in, refusal of direct function URL calls, a synthetic account's sign-up, Terms acceptance, notebook write, forged-origin rejection and deletion, and two watchdog maintenance calls. The synthetic account was deleted and the database is empty.
-- **Not done:** data has not been copied, so accounts and notes are still on the previous hosting at [sideleaf.vercel.app](https://sideleaf.vercel.app). Live transcription, its event stream through CloudFront, Stripe and the browser suites have not been run against AWS. No OpenAI or Stripe credential is stored there, and capture and the watchdog schedule are off. The account's Lambda concurrency limit is 10.
-- **Follows the cutover:** the native `NativeAPI.origin` constant, the Stripe webhook endpoint and the Privacy Notice's list of hosting providers still name the previous origin and providers.
+- **Cut over December 15, 2026:** the owner chose to start empty. The earlier accounts held test data only, so nothing was copied, and the native app now uses the AWS origin.
+- **Not done:** live browser transcription, its event stream through CloudFront and Stripe have not been run against AWS. No OpenAI or Stripe credential is stored there, and capture and the watchdog schedule are off. The account's Lambda concurrency limit is 10.
+
+## Password reset, December 15, 2026
+
+"Forgot password?" on the web and in the app emails a one-hour, single-use link through Amazon SES. The link opens `/reset-password`, and a successful change signs out every session. It stays hidden until the stack has `EmailDomain` and `EmailReady=true`; see [deploy/aws](../deploy/aws/README.md).
 
 Everything from here down was last updated September 22, 2026, and its hosted evidence describes the previous Vercel and Supabase deployment.
 

@@ -1287,6 +1287,10 @@ form .legal-check span {
 .settings-legal-links {
   margin: 8px 0 16px;
 }
+.auth-content .auth-forgot {
+  display: inline-block;
+  margin-top: 12px;
+}
 .auth-content .fine-print {
   border-top: 1px solid var(--line);
   padding-top: 22px;

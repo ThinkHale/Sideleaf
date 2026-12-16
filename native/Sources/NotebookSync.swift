@@ -256,6 +256,21 @@ final class NotebookSync {
         }
     }
 
+    /// Returns whether the request reached the server, not whether the address
+    /// has an account.
+    func requestPasswordReset(email: String) async -> Bool {
+        accountError = nil
+        do {
+            try await api.requestPasswordReset(
+                email: email.trimmingCharacters(in: .whitespacesAndNewlines)
+            )
+            return true
+        } catch {
+            accountError = message(for: error)
+            return false
+        }
+    }
+
     func createAccount(
         name: String,
         email: String,

@@ -48,6 +48,7 @@ import { Brand } from './components/Brand';
 import { LiveCapture } from './components/LiveCapture';
 import { LegalAcceptance } from './components/LegalAcceptance';
 import { LegalDocument } from './components/LegalDocument';
+import { ResetPassword } from './components/ResetPassword';
 import { CAPTURE_PAGE_EXIT_MESSAGE, runWithPageExitGuard } from './pageExit';
 
 type Identity = { id: string; name: string; email: string };
@@ -55,6 +56,7 @@ export default function App() {
   const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
   if (pathname === '/terms') return <LegalDocument kind="terms" />;
   if (pathname === '/privacy') return <LegalDocument kind="privacy" />;
+  if (pathname === '/reset-password') return <ResetPassword />;
   return <NotebookRoot />;
 }
 function NotebookRoot() {

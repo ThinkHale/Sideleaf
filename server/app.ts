@@ -11,6 +11,7 @@ import type { Database } from './database.js';
 import type { Config } from './config.js';
 import { passwordAuthEnabled } from './config.js';
 import { createAuth } from './auth.js';
+import { emailSender, type SendEmail } from './email.js';
 import { createBilling, BillingError } from './billing.js';
 import { createCapture, captureReady, CaptureError, CAPTURE_DISCLOSURE } from './capture.js';
 import { createLegal, LegalVersionMismatchError, TERMS_ACCEPTANCE_REQUIRED } from './legal.js';
@@ -30,10 +31,12 @@ function protectedBlocksAreUnchanged(
 type AppDependencies = {
   stripe?: Stripe;
   captureProvider?: CaptureProvider;
+  sendEmail?: SendEmail;
 };
 
 export function createApp(db: Database, config: Config, dependencies: AppDependencies = {}) {
-  const auth = createAuth(db, config);
+  const sendEmail = dependencies.sendEmail ?? emailSender();
+  const auth = createAuth(db, config, sendEmail);
   const billing = createBilling(db, config, dependencies.stripe);
   const capture = createCapture(db, config, billing.entitlement, dependencies.captureProvider);
   const legal = createLegal(db, config);
@@ -68,6 +71,7 @@ export function createApp(db: Database, config: Config, dependencies: AppDepende
       name: config.name,
       development: !config.production,
       passwordAuth: passwordAuthEnabled(config),
+      passwordReset: passwordAuthEnabled(config) && Boolean(sendEmail),
       googleAuth: Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET),
       freeMinutes: config.freeMinutes,
       meetingMinutes: config.meetingMinutes,

@@ -23,6 +23,7 @@ export type ProductConfig = {
   name: string;
   development: boolean;
   passwordAuth: boolean;
+  passwordReset?: boolean;
   googleAuth: boolean;
   freeMinutes: number;
   meetingMinutes: number;

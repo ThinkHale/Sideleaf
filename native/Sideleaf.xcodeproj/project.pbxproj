@@ -7,297 +7,288 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0C5C9AB0334B3F2667A9E1A0 /* SideleafWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 340FB2510EE05D1ECCE06CCB /* SideleafWatchApp.swift */; };
-		11ED5006876EC2F1A78201C8 /* LiveTranscription.swift in Sources */ = {isa = PBXBuildFile; fileRef = E509783D7AD41F888F8A44C4 /* LiveTranscription.swift */; };
-		178282A604F4B575ADE41640 /* NotebookSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1E9B6542D562056C14B773B /* NotebookSync.swift */; };
-		22AA71699AA07AD369806FD7 /* NativePaper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9DD2B0B74B2B45A7E3769D /* NativePaper.swift */; };
-		25FD5E7FB124B0CFB7A9457B /* MeetingIntelligenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 914798F4AD628DCED76CA76F /* MeetingIntelligenceTests.swift */; };
-		3312096B0F83F810138C6E8C /* NativeAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4D504017B215E92FDCAA01E /* NativeAPI.swift */; };
-		33C6051D38EF387A818DF530 /* MeetingIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = E58D0637119C7CB0512800E5 /* MeetingIntents.swift */; };
-		35801BD9C146DB8C5591E04B /* MeetingIntelligence.swift in Sources */ = {isa = PBXBuildFile; fileRef = E595E746E987279DFA45CD54 /* MeetingIntelligence.swift */; };
-		37A0A3380C60F8FF8EA34CEB /* MeetingRecapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 735687585A9125635C0FA7C1 /* MeetingRecapView.swift */; };
-		4017AB145D63D2D77A48D293 /* WatchMeetingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE78348FF91C74972DD6FF38 /* WatchMeetingView.swift */; };
-		409740663B7AF516B23CE692 /* MeetingSaving.swift in Sources */ = {isa = PBXBuildFile; fileRef = 063A4FCF8817FCF32E7F8E76 /* MeetingSaving.swift */; };
-		414147871586D1F2D1BA1495 /* MeetingSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03A852DDB81C485FABB7DF3E /* MeetingSession.swift */; };
-		4366FD5654F227CD54E47843 /* MeetingKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0948407330F6DDCE2073AB31 /* MeetingKind.swift */; };
-		4497BB87740188A9B0161FA9 /* CloudDocumentBridgeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D466D9CBC20D08053DA5617F /* CloudDocumentBridgeTests.swift */; };
-		454486EC3A9C459A6F3A8921 /* MeetingSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CE94EEE4139B22B0B46ED2E /* MeetingSnapshot.swift */; };
-		495BA5BB31ED56CFFAC3782F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8E5001589642721682DB3DDB /* Assets.xcassets */; };
-		4B316805592F213538D17833 /* CloudModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 403F1D5E2F7B717AA36B7847 /* CloudModels.swift */; };
-		4FB20DC57107927CD0608605 /* FluidAudioSpeakerRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D32D93BE673ECE133835930D /* FluidAudioSpeakerRecognizer.swift */; };
-		51E9A44744DD63CFF8BA4A37 /* WatchLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47F96AC29CC5F58079D083E7 /* WatchLink.swift */; };
-		52690AF218DEDD98F8DE4A66 /* MeetingCue.swift in Sources */ = {isa = PBXBuildFile; fileRef = D556CCC46AB12B4C9EBF8800 /* MeetingCue.swift */; };
-		52BE3D7DBD8CFFBF64005129 /* WatchMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBA8825B7843230D62C28EEB /* WatchMessage.swift */; };
-		553F5B31D2FD7EB0FA60E759 /* MeetingReminders.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70EC784D5560587FF198BAF0 /* MeetingReminders.swift */; };
-		592737F6775600F8159E4764 /* MeetingWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CBF925662591252328934FB /* MeetingWidget.swift */; };
-		5E97E0A6B09F40056F13B69A /* MeetingSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CE94EEE4139B22B0B46ED2E /* MeetingSnapshot.swift */; };
-		600D71A1EC50E3F5C205EA95 /* MeetingSpeaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E0944C4BAF9EEEF3079E273 /* MeetingSpeaker.swift */; };
-		6027D678BDBB9A0F86DA5EE2 /* SideleafBrand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20BC2C39FF24109F08B5E0AC /* SideleafBrand.swift */; };
-		68D00FC9DAB7D43DE5198553 /* AnchorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FB26304FB4707BAC16D3D10 /* AnchorTests.swift */; };
-		6B36A0D8A8B7893C93DAC944 /* MeetingSpeaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E0944C4BAF9EEEF3079E273 /* MeetingSpeaker.swift */; };
-		6DD519906DB79808094D927E /* MeetingDatesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E044AF70F015EF7DDA2AB9D7 /* MeetingDatesTests.swift */; };
-		6F4BBBCFFEC527D6957FB986 /* MeetingControlWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = C061458FBA06470D6C5E0D36 /* MeetingControlWidget.swift */; };
-		786C851E2D158F24537B84A2 /* MeetingCue.swift in Sources */ = {isa = PBXBuildFile; fileRef = D556CCC46AB12B4C9EBF8800 /* MeetingCue.swift */; };
-		8060F7D3DC7565CA0D2D9EBD /* WatchConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = E36E7ACCE08AE43865DDB267 /* WatchConnection.swift */; };
-		88012A2B00B1CCB22B01503C /* MeetingCue.swift in Sources */ = {isa = PBXBuildFile; fileRef = D556CCC46AB12B4C9EBF8800 /* MeetingCue.swift */; };
-		8A9F6AC9C163D8B7116BC6F4 /* MeetingKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0948407330F6DDCE2073AB31 /* MeetingKind.swift */; };
-		8BD782715F50AB0583A2CA04 /* SideleafWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 92784A3C70BDB97D40072466 /* SideleafWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		8D67577F2204C19BC7834071 /* MeetingDates.swift in Sources */ = {isa = PBXBuildFile; fileRef = 414A4CF78AE261CE3F821E74 /* MeetingDates.swift */; };
-		8F2F829A247CBCF8DBD6B46C /* MeetingIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = E58D0637119C7CB0512800E5 /* MeetingIntents.swift */; };
-		9129FFECDB67EA9FF3236507 /* SideleafWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F5FE2DF62D2063F55F185EC0 /* SideleafWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		9D5A85F97C8CF492EC6C4BDF /* MeetingRecap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38CC354872514957A80A7812 /* MeetingRecap.swift */; };
-		A164BC5E1B2EE6684E129FC8 /* OnDeviceReadiness.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5269DB0737C45113E8993C7 /* OnDeviceReadiness.swift */; };
-		A8531C3D8527FC5F458F1284 /* MeetingPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1CAB2B521B9A8D76AD327EE /* MeetingPreferences.swift */; };
-		A932873E1BE0218759135545 /* MeetingIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = E58D0637119C7CB0512800E5 /* MeetingIntents.swift */; };
-		AF74FB7E0888A2ABFBE1ECE2 /* KeychainSessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CD7D745756DB6B5E5CAF8D7 /* KeychainSessionStore.swift */; };
-		B29E1437BFB2A915E86F557A /* SideleafShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0C959F239AE5943177C543F /* SideleafShortcuts.swift */; };
-		B575FF881EE83699C7D5A2AA /* VoiceAudioSink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9478C9DC5B6FF98AD08D359F /* VoiceAudioSink.swift */; };
-		B5DCB4E5A37EF4A704C20F6F /* WatchMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBA8825B7843230D62C28EEB /* WatchMessage.swift */; };
-		C04F5F391EFC1C3598560FFB /* NotebookApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB43D9C9BE0FD58A0EAE733C /* NotebookApp.swift */; };
-		C63399BF1662A35FF0125462 /* VoiceProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9471066E52572605458123DA /* VoiceProfile.swift */; };
-		C71728FC2513BDD36BC50A70 /* VoiceProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D59082154D1CEF372AC5C42 /* VoiceProfileView.swift */; };
-		C7AD72D879297AB1095C32EE /* MeetingSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CE94EEE4139B22B0B46ED2E /* MeetingSnapshot.swift */; };
-		C7FD5C8F913055CCDD324BBE /* MeetingRecapTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE7627768B68ED9A472A0F01 /* MeetingRecapTests.swift */; };
-		CE0416DD95A1609FB543CB39 /* MeetingKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0948407330F6DDCE2073AB31 /* MeetingKind.swift */; };
-		D439602DE4230E8C755255E0 /* MeetingViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F219633D3C0D2222757D537 /* MeetingViews.swift */; };
-		E18A54EE324EB1B33E62C35F /* MeetingSpeaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E0944C4BAF9EEEF3079E273 /* MeetingSpeaker.swift */; };
-		E5CA1D9CF93185B83D82EDB3 /* Anchors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EE657EA5EB053C5B7F5DC4A /* Anchors.swift */; };
-		E882E3DE97C14A7400BF7F4F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 42190938D87C518EDC721D57 /* Assets.xcassets */; };
-		ECA96F4E70EC775690BFAE9F /* SideleafWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59E6E05FC16B544393A370D2 /* SideleafWidgetBundle.swift */; };
-		F57294FE72549A01A12FEF47 /* WatchMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBA8825B7843230D62C28EEB /* WatchMessage.swift */; };
-		FE5C78FF77D74214A4AD62A3 /* FluidAudio in Frameworks */ = {isa = PBXBuildFile; productRef = B5C01E9372C9880FD5BA06A8 /* FluidAudio */; };
+		005245A750FC8986036036FD /* CloudModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6183A48AA9EEACD2BDBCA86 /* CloudModels.swift */; };
+		03DFA53CA30389F9429F8263 /* MeetingCue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44DF73A3B633E14D7B9E278A /* MeetingCue.swift */; };
+		090FE96C3C602AFFFED15680 /* MeetingSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = B367599411C4C94917F27109 /* MeetingSnapshot.swift */; };
+		091E4DC8EE9BD6784192E984 /* NativeAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6ED9FC5901B6201CE6F45ADE /* NativeAPI.swift */; };
+		1587421622F1A4C69CFE5348 /* MeetingIntelligence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16F7EEF05ADFB17800368517 /* MeetingIntelligence.swift */; };
+		19C9E491DADED3826934834A /* MeetingRecapTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31164274F5167CDB443AE634 /* MeetingRecapTests.swift */; };
+		1C6991AE4670EA7813ABDC42 /* MeetingSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = B367599411C4C94917F27109 /* MeetingSnapshot.swift */; };
+		1CFB5BBB26BD9161291A1773 /* WatchConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4361C481B40A3063DBD38752 /* WatchConnection.swift */; };
+		1E5B5D3F1CA62BD4782BDDC6 /* MeetingIntelligenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DE41D49E7D7F1600699AF4C /* MeetingIntelligenceTests.swift */; };
+		2E38DA95DA4D4522F8C30373 /* SideleafBrand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 131087EC06589A88E3B4C703 /* SideleafBrand.swift */; };
+		30308A12A3063C7ABD0E10A4 /* SideleafWatch.app in Embed Dependencies */ = {isa = PBXBuildFile; fileRef = 07EF6BD6F16B2FBC716447F6 /* SideleafWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		3220CED57D506BEB8DE79B94 /* MeetingReminders.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83ADF156C8829D41902ABA19 /* MeetingReminders.swift */; };
+		3402709A1C425628C9D21ADD /* SideleafWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 726979781BCE9F427012E5F0 /* SideleafWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		36F11E6DA8ADE75E49C11C8C /* MeetingViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE0DF9712F8C751252D3B62B /* MeetingViews.swift */; };
+		389BCF1EF148451AF1D24D78 /* WatchMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26959AA6FC42360E9FABD0DF /* WatchMessage.swift */; };
+		3C4C0ABC047E51FD3EF8A25C /* MeetingKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 478A3966F87D39B1D1950B36 /* MeetingKind.swift */; };
+		4072E9C40EC38766B3A5706B /* MeetingCue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44DF73A3B633E14D7B9E278A /* MeetingCue.swift */; };
+		415FD16C80C3D3AAA45AF841 /* SideleafWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 123F49F223C53EDC288319D5 /* SideleafWidgetBundle.swift */; };
+		42EC934E461DE4DE7CB737E1 /* MeetingSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = B367599411C4C94917F27109 /* MeetingSnapshot.swift */; };
+		4D1B980C33ACA120DE0A0F99 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DA06851AEA7427D056BFBDFE /* Assets.xcassets */; };
+		4F3EC07B2F3BCA294E2F8F3A /* MeetingRecapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF35C49D51A272C454B7E6A6 /* MeetingRecapView.swift */; };
+		4FE201C56B57A703FF2261B8 /* VoiceProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3222AF83785827B009E029F4 /* VoiceProfile.swift */; };
+		558DB6FB7ACD72AA0C51A84C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A8262BEE21F74149E668D4E6 /* Assets.xcassets */; };
+		59701EC264B88D824A692109 /* Anchors.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB42A03498ECDFBEE55A4B2C /* Anchors.swift */; };
+		5D3BAF6968A4332B4DE52A77 /* MeetingKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 478A3966F87D39B1D1950B36 /* MeetingKind.swift */; };
+		65298393AF000032E51890FC /* OnDeviceReadiness.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE8FCAE77EB2BA7D087C90D7 /* OnDeviceReadiness.swift */; };
+		6C3EF1651ED98DE0A98E53CF /* MeetingKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 478A3966F87D39B1D1950B36 /* MeetingKind.swift */; };
+		6CAD4D90FC53B42E973C03AA /* MeetingIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 221AB3618D189481BBAB4FAA /* MeetingIntents.swift */; };
+		708DC72D43E8F46D7445AB0C /* SideleafShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D70CECE670CC1E493607B21 /* SideleafShortcuts.swift */; };
+		742DD0D698DA16CDC5B7F5A8 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = AFDDB60C642AEA2527E834AC /* PrivacyInfo.xcprivacy */; };
+		76D001EB1A83863876CC28CC /* WatchMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26959AA6FC42360E9FABD0DF /* WatchMessage.swift */; };
+		856C372118A04DAA198038C9 /* VoiceAudioSink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EBC09BD840230DFB5AF103B /* VoiceAudioSink.swift */; };
+		889F31C4E4D6231CBEDC14C2 /* MeetingDatesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E39FB64482D0E879378C9915 /* MeetingDatesTests.swift */; };
+		89EC75A60353F459EFA13B71 /* FluidAudio in Frameworks */ = {isa = PBXBuildFile; productRef = BAE808E156539FF0B8FCA19A /* FluidAudio */; };
+		8E4EB4BFF2C51E6B24C58621 /* MeetingSpeaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5FFA3D71AB095F71C7EF068 /* MeetingSpeaker.swift */; };
+		966E81F4832466FE918B8FB9 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C7F25B0E5A27087A7691E0C3 /* PrivacyInfo.xcprivacy */; };
+		972AAFBFAD1C5B24D011319B /* NativePaper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ED5058B50E8E194FFFBC3B2 /* NativePaper.swift */; };
+		9B49BC7B82F500D2C10F85DA /* FluidAudioSpeakerRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70E544C2CDDF70B0FDADA03E /* FluidAudioSpeakerRecognizer.swift */; };
+		9CECA49EF27688CCD6865598 /* MeetingSaving.swift in Sources */ = {isa = PBXBuildFile; fileRef = D620CA4C425090D2DCA1604F /* MeetingSaving.swift */; };
+		9D954CD7505E305CB161E3AF /* AnchorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5931F8401B42ACD8274282E9 /* AnchorTests.swift */; };
+		A0BC9EFFF2320A7218A97285 /* WatchLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD4EA2352D67640E02339CBE /* WatchLink.swift */; };
+		A475828F27B1D3A9199E17D0 /* MeetingSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16AE65A7FB55C56FFC1EDF34 /* MeetingSession.swift */; };
+		A666377C9D5C876160354E29 /* NotebookApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5D74637B608D8C7FED4C4E7 /* NotebookApp.swift */; };
+		A82C458A04E7156B273CCFC7 /* CloudDocumentBridgeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F36CDD277120A7EA552E386 /* CloudDocumentBridgeTests.swift */; };
+		AA5740B59F8AB691454BDDF8 /* MeetingIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 221AB3618D189481BBAB4FAA /* MeetingIntents.swift */; };
+		AC4319F8BBAB361644CD356E /* MeetingControlWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDEFCDDE609EA8D904F719A0 /* MeetingControlWidget.swift */; };
+		B43630FCCA1D86AC7976CDE0 /* MeetingRecap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1778D773D5C520770567F00B /* MeetingRecap.swift */; };
+		B5F14C48EBBD277EFCA23F33 /* WatchMeetingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFAF5285B25166D152C4CA17 /* WatchMeetingView.swift */; };
+		B63D21313EBA0A7D4099B84D /* MeetingWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B49237D675E7CAED385244E /* MeetingWidget.swift */; };
+		CADA42C5119283950DB3F9DE /* MeetingDates.swift in Sources */ = {isa = PBXBuildFile; fileRef = E69DD3F48CE5AB3361F87E07 /* MeetingDates.swift */; };
+		CEBF57062927603AD8E04EFF /* MeetingPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 405D6DC8A87C5187A96AB4C7 /* MeetingPreferences.swift */; };
+		D0B3FD18DD419F3B0CE7ADDE /* LiveTranscription.swift in Sources */ = {isa = PBXBuildFile; fileRef = E69BE97BB3F8DD5893A56F47 /* LiveTranscription.swift */; };
+		D5A546926BEAE1078AB59F8B /* KeychainSessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE936E7F8FB3A07FB7097B3F /* KeychainSessionStore.swift */; };
+		D69979CFACB2D4E92D771BCE /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 4DBB8104F12111CA91654D7A /* PrivacyInfo.xcprivacy */; };
+		DEE1B01213E881FA891D7CCB /* MeetingSpeaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5FFA3D71AB095F71C7EF068 /* MeetingSpeaker.swift */; };
+		E1BFDE99C59ACA69C2A62870 /* MeetingSpeaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5FFA3D71AB095F71C7EF068 /* MeetingSpeaker.swift */; };
+		E3BFC170F16B50CCEDF5AD5D /* MeetingIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 221AB3618D189481BBAB4FAA /* MeetingIntents.swift */; };
+		E594314533D2B68640F694FC /* NotebookSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = B415595EC4E10F9FBA64A5D9 /* NotebookSync.swift */; };
+		F148B6B16D35CC7363DFBF6A /* SideleafWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C5E7D5874A8D7272FEED7FB /* SideleafWatchApp.swift */; };
+		F3013095AF1C895494B4007F /* WatchMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26959AA6FC42360E9FABD0DF /* WatchMessage.swift */; };
+		F560387D84C72E5EE625FB39 /* MeetingCue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44DF73A3B633E14D7B9E278A /* MeetingCue.swift */; };
+		FB9CE942EBD0480B1315F184 /* VoiceProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F31079EA0BA2F98DAC8C3B1D /* VoiceProfileView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		3553F6D723B78949679D9D23 /* PBXContainerItemProxy */ = {
+		045620023A5DEB7AC5FD124B /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = D99282BAF0EE3C46461CC5A9 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 83C086EEB8B06133382B335D;
 			remoteInfo = Sideleaf;
 		};
-		9DAAE90C236F78B17A6516F5 /* PBXContainerItemProxy */ = {
+		292E49A372A63479257D6A68 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = D99282BAF0EE3C46461CC5A9 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = DC4C03602B2E5C74D5737852;
-			remoteInfo = SideleafWidget;
-		};
-		079846ED01E58A6D4380962C /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = D99282BAF0EE3C46461CC5A9 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 21D4A57A30F2F17C6DBA8B5F;
+			remoteGlobalIDString = D5411BC2090ADED5E65D1E9F;
 			remoteInfo = SideleafWatch;
+		};
+		5B7EE7B6CDB4E1024BF18365 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D99282BAF0EE3C46461CC5A9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A29D22DE479945EC515E4A0B;
+			remoteInfo = SideleafWidget;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
-		956CAFA141F46E60CD103AF7 /* Embed Foundation Extensions */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 13;
-			files = (
-				9129FFECDB67EA9FF3236507 /* SideleafWidget.appex in Embed Foundation Extensions */,
-			);
-			name = "Embed Foundation Extensions";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		FBDC99C13533ACB0187A2C4D /* Embed Watch Content */ = {
+		726EBCCB7E2E004E6D95C171 /* Embed Dependencies */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
 			dstSubfolderSpec = 16;
 			files = (
-				8BD782715F50AB0583A2CA04 /* SideleafWatch.app in Embed Watch Content */,
+				30308A12A3063C7ABD0E10A4 /* SideleafWatch.app in Embed Dependencies */,
 			);
-			name = "Embed Watch Content";
+			name = "Embed Dependencies";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EE342DD4C7988046136D04A6 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				3402709A1C425628C9D21ADD /* SideleafWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		03A852DDB81C485FABB7DF3E /* MeetingSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingSession.swift; sourceTree = "<group>"; };
-		063A4FCF8817FCF32E7F8E76 /* MeetingSaving.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingSaving.swift; sourceTree = "<group>"; };
-		0948407330F6DDCE2073AB31 /* MeetingKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingKind.swift; sourceTree = "<group>"; };
-		1EE657EA5EB053C5B7F5DC4A /* Anchors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Anchors.swift; sourceTree = "<group>"; };
-		20BC2C39FF24109F08B5E0AC /* SideleafBrand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideleafBrand.swift; sourceTree = "<group>"; };
-		340FB2510EE05D1ECCE06CCB /* SideleafWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideleafWatchApp.swift; sourceTree = "<group>"; };
-		38CC354872514957A80A7812 /* MeetingRecap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingRecap.swift; sourceTree = "<group>"; };
-		3D1B2F1E70D8B7AF004E8916 /* Sideleaf.app */ = {isa = PBXFileReference; lastKnownFileType = wrapper.application; includeInIndex = 0; path = Sideleaf.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		3D84DB613B64AC871F8A3D26 /* Sideleaf-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Sideleaf-Info.plist"; sourceTree = "<group>"; };
-		403F1D5E2F7B717AA36B7847 /* CloudModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudModels.swift; sourceTree = "<group>"; };
-		414A4CF78AE261CE3F821E74 /* MeetingDates.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingDates.swift; sourceTree = "<group>"; };
-		42190938D87C518EDC721D57 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		47F96AC29CC5F58079D083E7 /* WatchLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchLink.swift; sourceTree = "<group>"; };
-		4CE94EEE4139B22B0B46ED2E /* MeetingSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingSnapshot.swift; sourceTree = "<group>"; };
-		4F219633D3C0D2222757D537 /* MeetingViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingViews.swift; sourceTree = "<group>"; };
-		59E6E05FC16B544393A370D2 /* SideleafWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideleafWidgetBundle.swift; sourceTree = "<group>"; };
-		5A9DD2B0B74B2B45A7E3769D /* NativePaper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativePaper.swift; sourceTree = "<group>"; };
-		5B961E1224C3D238D3359278 /* Widget-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Widget-Info.plist"; sourceTree = "<group>"; };
-		5FB26304FB4707BAC16D3D10 /* AnchorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnchorTests.swift; sourceTree = "<group>"; };
-		6CBF925662591252328934FB /* MeetingWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingWidget.swift; sourceTree = "<group>"; };
-		6D59082154D1CEF372AC5C42 /* VoiceProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceProfileView.swift; sourceTree = "<group>"; };
-		70EC784D5560587FF198BAF0 /* MeetingReminders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingReminders.swift; sourceTree = "<group>"; };
-		735687585A9125635C0FA7C1 /* MeetingRecapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingRecapView.swift; sourceTree = "<group>"; };
-		7CD7D745756DB6B5E5CAF8D7 /* KeychainSessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainSessionStore.swift; sourceTree = "<group>"; };
-		7E0944C4BAF9EEEF3079E273 /* MeetingSpeaker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingSpeaker.swift; sourceTree = "<group>"; };
-		87FB02E03A6A57301C08DB42 /* Sideleaf.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Sideleaf.entitlements; sourceTree = "<group>"; };
-		8E5001589642721682DB3DDB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		914798F4AD628DCED76CA76F /* MeetingIntelligenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingIntelligenceTests.swift; sourceTree = "<group>"; };
-		92784A3C70BDB97D40072466 /* SideleafWatch.app */ = {isa = PBXFileReference; lastKnownFileType = wrapper.application; includeInIndex = 0; path = SideleafWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		9471066E52572605458123DA /* VoiceProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceProfile.swift; sourceTree = "<group>"; };
-		9478C9DC5B6FF98AD08D359F /* VoiceAudioSink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceAudioSink.swift; sourceTree = "<group>"; };
-		A0C466B785C2509CACD27C1F /* Watch-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Watch-Info.plist"; sourceTree = "<group>"; };
-		AC72AAAA32842B2E92E1FB4B /* SideleafTests.xctest */ = {isa = PBXFileReference; lastKnownFileType = wrapper.cfbundle; includeInIndex = 0; path = SideleafTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		B0C959F239AE5943177C543F /* SideleafShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideleafShortcuts.swift; sourceTree = "<group>"; };
-		B5269DB0737C45113E8993C7 /* OnDeviceReadiness.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnDeviceReadiness.swift; sourceTree = "<group>"; };
-		C061458FBA06470D6C5E0D36 /* MeetingControlWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingControlWidget.swift; sourceTree = "<group>"; };
-		CBA8825B7843230D62C28EEB /* WatchMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchMessage.swift; sourceTree = "<group>"; };
-		D1CAB2B521B9A8D76AD327EE /* MeetingPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingPreferences.swift; sourceTree = "<group>"; };
-		D32D93BE673ECE133835930D /* FluidAudioSpeakerRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FluidAudioSpeakerRecognizer.swift; sourceTree = "<group>"; };
-		D466D9CBC20D08053DA5617F /* CloudDocumentBridgeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudDocumentBridgeTests.swift; sourceTree = "<group>"; };
-		D556CCC46AB12B4C9EBF8800 /* MeetingCue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingCue.swift; sourceTree = "<group>"; };
-		E044AF70F015EF7DDA2AB9D7 /* MeetingDatesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingDatesTests.swift; sourceTree = "<group>"; };
-		E1E9B6542D562056C14B773B /* NotebookSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotebookSync.swift; sourceTree = "<group>"; };
-		E36E7ACCE08AE43865DDB267 /* WatchConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchConnection.swift; sourceTree = "<group>"; };
-		E4D504017B215E92FDCAA01E /* NativeAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeAPI.swift; sourceTree = "<group>"; };
-		E509783D7AD41F888F8A44C4 /* LiveTranscription.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveTranscription.swift; sourceTree = "<group>"; };
-		E58D0637119C7CB0512800E5 /* MeetingIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingIntents.swift; sourceTree = "<group>"; };
-		E595E746E987279DFA45CD54 /* MeetingIntelligence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingIntelligence.swift; sourceTree = "<group>"; };
-		EE7627768B68ED9A472A0F01 /* MeetingRecapTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingRecapTests.swift; sourceTree = "<group>"; };
-		EE78348FF91C74972DD6FF38 /* WatchMeetingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchMeetingView.swift; sourceTree = "<group>"; };
-		F5FE2DF62D2063F55F185EC0 /* SideleafWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SideleafWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		FB43D9C9BE0FD58A0EAE733C /* NotebookApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotebookApp.swift; sourceTree = "<group>"; };
-		FF61B3A423D5228601D782BA /* SideleafWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SideleafWidget.entitlements; sourceTree = "<group>"; };
+		07EF6BD6F16B2FBC716447F6 /* SideleafWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SideleafWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0D70CECE670CC1E493607B21 /* SideleafShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideleafShortcuts.swift; sourceTree = "<group>"; };
+		123F49F223C53EDC288319D5 /* SideleafWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideleafWidgetBundle.swift; sourceTree = "<group>"; };
+		131087EC06589A88E3B4C703 /* SideleafBrand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideleafBrand.swift; sourceTree = "<group>"; };
+		16AE65A7FB55C56FFC1EDF34 /* MeetingSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingSession.swift; sourceTree = "<group>"; };
+		16F7EEF05ADFB17800368517 /* MeetingIntelligence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingIntelligence.swift; sourceTree = "<group>"; };
+		1778D773D5C520770567F00B /* MeetingRecap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingRecap.swift; sourceTree = "<group>"; };
+		221AB3618D189481BBAB4FAA /* MeetingIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingIntents.swift; sourceTree = "<group>"; };
+		26959AA6FC42360E9FABD0DF /* WatchMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchMessage.swift; sourceTree = "<group>"; };
+		2EBC09BD840230DFB5AF103B /* VoiceAudioSink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceAudioSink.swift; sourceTree = "<group>"; };
+		2ED5058B50E8E194FFFBC3B2 /* NativePaper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativePaper.swift; sourceTree = "<group>"; };
+		31164274F5167CDB443AE634 /* MeetingRecapTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingRecapTests.swift; sourceTree = "<group>"; };
+		3222AF83785827B009E029F4 /* VoiceProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceProfile.swift; sourceTree = "<group>"; };
+		3D1B2F1E70D8B7AF004E8916 /* Sideleaf.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Sideleaf.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		405D6DC8A87C5187A96AB4C7 /* MeetingPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingPreferences.swift; sourceTree = "<group>"; };
+		4361C481B40A3063DBD38752 /* WatchConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchConnection.swift; sourceTree = "<group>"; };
+		44DF73A3B633E14D7B9E278A /* MeetingCue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingCue.swift; sourceTree = "<group>"; };
+		478A3966F87D39B1D1950B36 /* MeetingKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingKind.swift; sourceTree = "<group>"; };
+		4B49237D675E7CAED385244E /* MeetingWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingWidget.swift; sourceTree = "<group>"; };
+		4DBB8104F12111CA91654D7A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		5931F8401B42ACD8274282E9 /* AnchorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnchorTests.swift; sourceTree = "<group>"; };
+		6DE41D49E7D7F1600699AF4C /* MeetingIntelligenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingIntelligenceTests.swift; sourceTree = "<group>"; };
+		6ED9FC5901B6201CE6F45ADE /* NativeAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeAPI.swift; sourceTree = "<group>"; };
+		70E544C2CDDF70B0FDADA03E /* FluidAudioSpeakerRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FluidAudioSpeakerRecognizer.swift; sourceTree = "<group>"; };
+		726979781BCE9F427012E5F0 /* SideleafWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = SideleafWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		83ADF156C8829D41902ABA19 /* MeetingReminders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingReminders.swift; sourceTree = "<group>"; };
+		8C5E7D5874A8D7272FEED7FB /* SideleafWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideleafWatchApp.swift; sourceTree = "<group>"; };
+		9F36CDD277120A7EA552E386 /* CloudDocumentBridgeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudDocumentBridgeTests.swift; sourceTree = "<group>"; };
+		A8262BEE21F74149E668D4E6 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		AC72AAAA32842B2E92E1FB4B /* SideleafTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SideleafTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AE0DF9712F8C751252D3B62B /* MeetingViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingViews.swift; sourceTree = "<group>"; };
+		AFDDB60C642AEA2527E834AC /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		B367599411C4C94917F27109 /* MeetingSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingSnapshot.swift; sourceTree = "<group>"; };
+		B415595EC4E10F9FBA64A5D9 /* NotebookSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotebookSync.swift; sourceTree = "<group>"; };
+		BDEFCDDE609EA8D904F719A0 /* MeetingControlWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingControlWidget.swift; sourceTree = "<group>"; };
+		BF35C49D51A272C454B7E6A6 /* MeetingRecapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingRecapView.swift; sourceTree = "<group>"; };
+		C5FFA3D71AB095F71C7EF068 /* MeetingSpeaker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingSpeaker.swift; sourceTree = "<group>"; };
+		C7F25B0E5A27087A7691E0C3 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		CE936E7F8FB3A07FB7097B3F /* KeychainSessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainSessionStore.swift; sourceTree = "<group>"; };
+		D5D74637B608D8C7FED4C4E7 /* NotebookApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotebookApp.swift; sourceTree = "<group>"; };
+		D6183A48AA9EEACD2BDBCA86 /* CloudModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudModels.swift; sourceTree = "<group>"; };
+		D620CA4C425090D2DCA1604F /* MeetingSaving.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingSaving.swift; sourceTree = "<group>"; };
+		DA06851AEA7427D056BFBDFE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		DB42A03498ECDFBEE55A4B2C /* Anchors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Anchors.swift; sourceTree = "<group>"; };
+		DD4EA2352D67640E02339CBE /* WatchLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchLink.swift; sourceTree = "<group>"; };
+		DE8FCAE77EB2BA7D087C90D7 /* OnDeviceReadiness.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnDeviceReadiness.swift; sourceTree = "<group>"; };
+		E39FB64482D0E879378C9915 /* MeetingDatesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingDatesTests.swift; sourceTree = "<group>"; };
+		E69BE97BB3F8DD5893A56F47 /* LiveTranscription.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveTranscription.swift; sourceTree = "<group>"; };
+		E69DD3F48CE5AB3361F87E07 /* MeetingDates.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingDates.swift; sourceTree = "<group>"; };
+		EFAF5285B25166D152C4CA17 /* WatchMeetingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchMeetingView.swift; sourceTree = "<group>"; };
+		F31079EA0BA2F98DAC8C3B1D /* VoiceProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceProfileView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		57A904A5460D7566BB324E32 /* Frameworks */ = {
+		A256CBC8652748F0C98B24AC /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				FE5C78FF77D74214A4AD62A3 /* FluidAudio in Frameworks */,
+				89EC75A60353F459EFA13B71 /* FluidAudio in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		B46A6AFB1DC88CE23F6E63F1 /* Shared */ = {
-			isa = PBXGroup;
-			children = (
-				D556CCC46AB12B4C9EBF8800 /* MeetingCue.swift */,
-				E58D0637119C7CB0512800E5 /* MeetingIntents.swift */,
-				0948407330F6DDCE2073AB31 /* MeetingKind.swift */,
-				4CE94EEE4139B22B0B46ED2E /* MeetingSnapshot.swift */,
-				7E0944C4BAF9EEEF3079E273 /* MeetingSpeaker.swift */,
-				CBA8825B7843230D62C28EEB /* WatchMessage.swift */,
-			);
-			path = Shared;
-			sourceTree = "<group>";
-		};
-		420CFB359C2A33DC60BFB328 /* Sources */ = {
-			isa = PBXGroup;
-			children = (
-				1EE657EA5EB053C5B7F5DC4A /* Anchors.swift */,
-				42190938D87C518EDC721D57 /* Assets.xcassets */,
-				403F1D5E2F7B717AA36B7847 /* CloudModels.swift */,
-				D32D93BE673ECE133835930D /* FluidAudioSpeakerRecognizer.swift */,
-				7CD7D745756DB6B5E5CAF8D7 /* KeychainSessionStore.swift */,
-				E509783D7AD41F888F8A44C4 /* LiveTranscription.swift */,
-				414A4CF78AE261CE3F821E74 /* MeetingDates.swift */,
-				E595E746E987279DFA45CD54 /* MeetingIntelligence.swift */,
-				D1CAB2B521B9A8D76AD327EE /* MeetingPreferences.swift */,
-				38CC354872514957A80A7812 /* MeetingRecap.swift */,
-				735687585A9125635C0FA7C1 /* MeetingRecapView.swift */,
-				70EC784D5560587FF198BAF0 /* MeetingReminders.swift */,
-				063A4FCF8817FCF32E7F8E76 /* MeetingSaving.swift */,
-				03A852DDB81C485FABB7DF3E /* MeetingSession.swift */,
-				4F219633D3C0D2222757D537 /* MeetingViews.swift */,
-				E4D504017B215E92FDCAA01E /* NativeAPI.swift */,
-				5A9DD2B0B74B2B45A7E3769D /* NativePaper.swift */,
-				FB43D9C9BE0FD58A0EAE733C /* NotebookApp.swift */,
-				E1E9B6542D562056C14B773B /* NotebookSync.swift */,
-				B5269DB0737C45113E8993C7 /* OnDeviceReadiness.swift */,
-				20BC2C39FF24109F08B5E0AC /* SideleafBrand.swift */,
-				B0C959F239AE5943177C543F /* SideleafShortcuts.swift */,
-				9478C9DC5B6FF98AD08D359F /* VoiceAudioSink.swift */,
-				9471066E52572605458123DA /* VoiceProfile.swift */,
-				6D59082154D1CEF372AC5C42 /* VoiceProfileView.swift */,
-				47F96AC29CC5F58079D083E7 /* WatchLink.swift */,
-			);
-			path = Sources;
-			sourceTree = "<group>";
-		};
-		F7ED0AE08FBB92027261B793 /* Support */ = {
-			isa = PBXGroup;
-			children = (
-				3D84DB613B64AC871F8A3D26 /* Sideleaf-Info.plist */,
-				87FB02E03A6A57301C08DB42 /* Sideleaf.entitlements */,
-				FF61B3A423D5228601D782BA /* SideleafWidget.entitlements */,
-				A0C466B785C2509CACD27C1F /* Watch-Info.plist */,
-				5B961E1224C3D238D3359278 /* Widget-Info.plist */,
-			);
-			path = Support;
-			sourceTree = "<group>";
-		};
-		74C0354F987B4FC0FDE2C044 /* Tests */ = {
-			isa = PBXGroup;
-			children = (
-				5FB26304FB4707BAC16D3D10 /* AnchorTests.swift */,
-				D466D9CBC20D08053DA5617F /* CloudDocumentBridgeTests.swift */,
-				E044AF70F015EF7DDA2AB9D7 /* MeetingDatesTests.swift */,
-				914798F4AD628DCED76CA76F /* MeetingIntelligenceTests.swift */,
-				EE7627768B68ED9A472A0F01 /* MeetingRecapTests.swift */,
-			);
-			path = Tests;
-			sourceTree = "<group>";
-		};
-		027E1B6F019159EB4AFFB6C5 /* Watch */ = {
-			isa = PBXGroup;
-			children = (
-				8E5001589642721682DB3DDB /* Assets.xcassets */,
-				340FB2510EE05D1ECCE06CCB /* SideleafWatchApp.swift */,
-				E36E7ACCE08AE43865DDB267 /* WatchConnection.swift */,
-				EE78348FF91C74972DD6FF38 /* WatchMeetingView.swift */,
-			);
-			path = Watch;
-			sourceTree = "<group>";
-		};
-		206D9AE6A6433106E0AF6963 /* Widget */ = {
-			isa = PBXGroup;
-			children = (
-				C061458FBA06470D6C5E0D36 /* MeetingControlWidget.swift */,
-				6CBF925662591252328934FB /* MeetingWidget.swift */,
-				59E6E05FC16B544393A370D2 /* SideleafWidgetBundle.swift */,
-			);
-			path = Widget;
-			sourceTree = "<group>";
-		};
-		2FBFC5F8F3603883048A374C = {
+		2FBFC5F8F3603883048A374C /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				3D1B2F1E70D8B7AF004E8916 /* Sideleaf.app */,
 				AC72AAAA32842B2E92E1FB4B /* SideleafTests.xctest */,
-				F5FE2DF62D2063F55F185EC0 /* SideleafWidget.appex */,
-				92784A3C70BDB97D40072466 /* SideleafWatch.app */,
+				07EF6BD6F16B2FBC716447F6 /* SideleafWatch.app */,
+				726979781BCE9F427012E5F0 /* SideleafWidget.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		3A01E1261B2B5BFD85670174 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				44DF73A3B633E14D7B9E278A /* MeetingCue.swift */,
+				221AB3618D189481BBAB4FAA /* MeetingIntents.swift */,
+				478A3966F87D39B1D1950B36 /* MeetingKind.swift */,
+				B367599411C4C94917F27109 /* MeetingSnapshot.swift */,
+				C5FFA3D71AB095F71C7EF068 /* MeetingSpeaker.swift */,
+				26959AA6FC42360E9FABD0DF /* WatchMessage.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		608AF29DA2726756CBF8D1E1 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				DB42A03498ECDFBEE55A4B2C /* Anchors.swift */,
+				DA06851AEA7427D056BFBDFE /* Assets.xcassets */,
+				D6183A48AA9EEACD2BDBCA86 /* CloudModels.swift */,
+				70E544C2CDDF70B0FDADA03E /* FluidAudioSpeakerRecognizer.swift */,
+				CE936E7F8FB3A07FB7097B3F /* KeychainSessionStore.swift */,
+				E69BE97BB3F8DD5893A56F47 /* LiveTranscription.swift */,
+				E69DD3F48CE5AB3361F87E07 /* MeetingDates.swift */,
+				16F7EEF05ADFB17800368517 /* MeetingIntelligence.swift */,
+				405D6DC8A87C5187A96AB4C7 /* MeetingPreferences.swift */,
+				1778D773D5C520770567F00B /* MeetingRecap.swift */,
+				BF35C49D51A272C454B7E6A6 /* MeetingRecapView.swift */,
+				83ADF156C8829D41902ABA19 /* MeetingReminders.swift */,
+				D620CA4C425090D2DCA1604F /* MeetingSaving.swift */,
+				16AE65A7FB55C56FFC1EDF34 /* MeetingSession.swift */,
+				AE0DF9712F8C751252D3B62B /* MeetingViews.swift */,
+				6ED9FC5901B6201CE6F45ADE /* NativeAPI.swift */,
+				2ED5058B50E8E194FFFBC3B2 /* NativePaper.swift */,
+				D5D74637B608D8C7FED4C4E7 /* NotebookApp.swift */,
+				B415595EC4E10F9FBA64A5D9 /* NotebookSync.swift */,
+				DE8FCAE77EB2BA7D087C90D7 /* OnDeviceReadiness.swift */,
+				4DBB8104F12111CA91654D7A /* PrivacyInfo.xcprivacy */,
+				131087EC06589A88E3B4C703 /* SideleafBrand.swift */,
+				0D70CECE670CC1E493607B21 /* SideleafShortcuts.swift */,
+				2EBC09BD840230DFB5AF103B /* VoiceAudioSink.swift */,
+				3222AF83785827B009E029F4 /* VoiceProfile.swift */,
+				F31079EA0BA2F98DAC8C3B1D /* VoiceProfileView.swift */,
+				DD4EA2352D67640E02339CBE /* WatchLink.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		ACFAF2B817A17851382C1FFD /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				BDEFCDDE609EA8D904F719A0 /* MeetingControlWidget.swift */,
+				4B49237D675E7CAED385244E /* MeetingWidget.swift */,
+				C7F25B0E5A27087A7691E0C3 /* PrivacyInfo.xcprivacy */,
+				123F49F223C53EDC288319D5 /* SideleafWidgetBundle.swift */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		B1E1126B79785D547C8083DC /* Watch */ = {
+			isa = PBXGroup;
+			children = (
+				A8262BEE21F74149E668D4E6 /* Assets.xcassets */,
+				AFDDB60C642AEA2527E834AC /* PrivacyInfo.xcprivacy */,
+				8C5E7D5874A8D7272FEED7FB /* SideleafWatchApp.swift */,
+				4361C481B40A3063DBD38752 /* WatchConnection.swift */,
+				EFAF5285B25166D152C4CA17 /* WatchMeetingView.swift */,
+			);
+			path = Watch;
 			sourceTree = "<group>";
 		};
 		BD661642B9D8C6DD6119DFE8 = {
 			isa = PBXGroup;
 			children = (
-				B46A6AFB1DC88CE23F6E63F1 /* Shared */,
-				420CFB359C2A33DC60BFB328 /* Sources */,
-				F7ED0AE08FBB92027261B793 /* Support */,
-				74C0354F987B4FC0FDE2C044 /* Tests */,
-				027E1B6F019159EB4AFFB6C5 /* Watch */,
-				206D9AE6A6433106E0AF6963 /* Widget */,
+				3A01E1261B2B5BFD85670174 /* Shared */,
+				608AF29DA2726756CBF8D1E1 /* Sources */,
+				DA8BD3ED00E630A1063A1120 /* Tests */,
+				B1E1126B79785D547C8083DC /* Watch */,
+				ACFAF2B817A17851382C1FFD /* Widget */,
 				2FBFC5F8F3603883048A374C /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		DA8BD3ED00E630A1063A1120 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				5931F8401B42ACD8274282E9 /* AnchorTests.swift */,
+				9F36CDD277120A7EA552E386 /* CloudDocumentBridgeTests.swift */,
+				E39FB64482D0E879378C9915 /* MeetingDatesTests.swift */,
+				6DE41D49E7D7F1600699AF4C /* MeetingIntelligenceTests.swift */,
+				31164274F5167CDB443AE634 /* MeetingRecapTests.swift */,
+			);
+			path = Tests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -305,51 +296,34 @@
 /* Begin PBXNativeTarget section */
 		83C086EEB8B06133382B335D /* Sideleaf */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = BBF1308D89B96946FE898937 /* Build configuration list for PBXNativeTarget "Sideleaf" */;
+			buildConfigurationList = 1C0E21C7F9E5161824CAE05B /* Build configuration list for PBXNativeTarget "Sideleaf" */;
 			buildPhases = (
-				7A2692BBA3706731274B7E00 /* Sources */,
-				57A904A5460D7566BB324E32 /* Frameworks */,
-				61759B649A9FF3AB5F090C77 /* Resources */,
-				956CAFA141F46E60CD103AF7 /* Embed Foundation Extensions */,
-				FBDC99C13533ACB0187A2C4D /* Embed Watch Content */,
+				7BBBD99E2D22872DD6DE7FF0 /* Sources */,
+				1677F87285EBF9BD7C1C55DF /* Resources */,
+				A256CBC8652748F0C98B24AC /* Frameworks */,
+				EE342DD4C7988046136D04A6 /* Embed Foundation Extensions */,
+				726EBCCB7E2E004E6D95C171 /* Embed Dependencies */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				727CB6122F3727DC127397C6 /* PBXTargetDependency */,
-				10AEEE2F622A71E129744171 /* PBXTargetDependency */,
+				E09E568364F0324B22A6E18D /* PBXTargetDependency */,
+				7C87B66594D93A08716B0955 /* PBXTargetDependency */,
 			);
 			name = Sideleaf;
 			packageProductDependencies = (
-				B5C01E9372C9880FD5BA06A8 /* FluidAudio */,
+				BAE808E156539FF0B8FCA19A /* FluidAudio */,
 			);
 			productName = Sideleaf;
 			productReference = 3D1B2F1E70D8B7AF004E8916 /* Sideleaf.app */;
 			productType = "com.apple.product-type.application";
 		};
-		E2D5612925279B4A36AA07A3 /* SideleafTests */ = {
+		A29D22DE479945EC515E4A0B /* SideleafWidget */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = FFC117DDEFED0B0765FB865F /* Build configuration list for PBXNativeTarget "SideleafTests" */;
+			buildConfigurationList = D0A61541ACFF9858164348BB /* Build configuration list for PBXNativeTarget "SideleafWidget" */;
 			buildPhases = (
-				21244E5E74BCD807B05E8557 /* Sources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				4DA2A70580CEB596A8227783 /* PBXTargetDependency */,
-			);
-			name = SideleafTests;
-			packageProductDependencies = (
-			);
-			productName = SideleafTests;
-			productReference = AC72AAAA32842B2E92E1FB4B /* SideleafTests.xctest */;
-			productType = "com.apple.product-type.bundle.unit-test";
-		};
-		DC4C03602B2E5C74D5737852 /* SideleafWidget */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = AEDA20A6C34A2BF1772BFB34 /* Build configuration list for PBXNativeTarget "SideleafWidget" */;
-			buildPhases = (
-				9306BD5168E3D87641B40A24 /* Sources */,
+				5519DEFB6D02F18BF09A0A8B /* Sources */,
+				EB535074ACE7BF36B4A9C782 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -359,15 +333,15 @@
 			packageProductDependencies = (
 			);
 			productName = SideleafWidget;
-			productReference = F5FE2DF62D2063F55F185EC0 /* SideleafWidget.appex */;
+			productReference = 726979781BCE9F427012E5F0 /* SideleafWidget.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
-		21D4A57A30F2F17C6DBA8B5F /* SideleafWatch */ = {
+		D5411BC2090ADED5E65D1E9F /* SideleafWatch */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 269BCE38B09A812C55342308 /* Build configuration list for PBXNativeTarget "SideleafWatch" */;
+			buildConfigurationList = 740292D71EE68A23968C8E8D /* Build configuration list for PBXNativeTarget "SideleafWatch" */;
 			buildPhases = (
-				886176C5D24F4910EB27B8CF /* Sources */,
-				8B87DE8B53B030ABAA01EB24 /* Resources */,
+				B4AC262E65272C1884494D7F /* Sources */,
+				E0BCF6DB76DDF6FF2BEEF786 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -377,8 +351,26 @@
 			packageProductDependencies = (
 			);
 			productName = SideleafWatch;
-			productReference = 92784A3C70BDB97D40072466 /* SideleafWatch.app */;
+			productReference = 07EF6BD6F16B2FBC716447F6 /* SideleafWatch.app */;
 			productType = "com.apple.product-type.application";
+		};
+		E2D5612925279B4A36AA07A3 /* SideleafTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E5EA970D96EAD80B06550268 /* Build configuration list for PBXNativeTarget "SideleafTests" */;
+			buildPhases = (
+				D36EE38AA826DADF32F6313D /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F2EC80189F9A2117BAF67134 /* PBXTargetDependency */,
+			);
+			name = SideleafTests;
+			packageProductDependencies = (
+			);
+			productName = SideleafTests;
+			productReference = AC72AAAA32842B2E92E1FB4B /* SideleafTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -393,21 +385,21 @@
 						DevelopmentTeam = MZ3635323W;
 						ProvisioningStyle = Automatic;
 					};
+					A29D22DE479945EC515E4A0B = {
+						DevelopmentTeam = MZ3635323W;
+						ProvisioningStyle = Automatic;
+					};
+					D5411BC2090ADED5E65D1E9F = {
+						DevelopmentTeam = MZ3635323W;
+						ProvisioningStyle = Automatic;
+					};
 					E2D5612925279B4A36AA07A3 = {
-						DevelopmentTeam = MZ3635323W;
-						ProvisioningStyle = Automatic;
-					};
-					DC4C03602B2E5C74D5737852 = {
-						DevelopmentTeam = MZ3635323W;
-						ProvisioningStyle = Automatic;
-					};
-					21D4A57A30F2F17C6DBA8B5F = {
 						DevelopmentTeam = MZ3635323W;
 						ProvisioningStyle = Automatic;
 					};
 				};
 			};
-			buildConfigurationList = 1F4E3D13C2320EDA50221924 /* Build configuration list for PBXProject "Sideleaf" */;
+			buildConfigurationList = FCEE6862E92303CB4B959954 /* Build configuration list for PBXProject "Sideleaf" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -416,146 +408,220 @@
 			);
 			mainGroup = BD661642B9D8C6DD6119DFE8;
 			minimizedProjectReferenceProxies = 1;
-			preferredProjectObjectVersion = 77;
 			packageReferences = (
-				817E34B5BF595496F6AF7001 /* XCRemoteSwiftPackageReference "FluidAudio" */,
+				9DE91CB72B5162743DE8AECC /* XCRemoteSwiftPackageReference "FluidAudio" */,
 			);
+			preferredProjectObjectVersion = 77;
 			productRefGroup = 2FBFC5F8F3603883048A374C /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				83C086EEB8B06133382B335D /* Sideleaf */,
+				A29D22DE479945EC515E4A0B /* SideleafWidget */,
+				D5411BC2090ADED5E65D1E9F /* SideleafWatch */,
 				E2D5612925279B4A36AA07A3 /* SideleafTests */,
-				DC4C03602B2E5C74D5737852 /* SideleafWidget */,
-				21D4A57A30F2F17C6DBA8B5F /* SideleafWatch */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		61759B649A9FF3AB5F090C77 /* Resources */ = {
+		1677F87285EBF9BD7C1C55DF /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				E882E3DE97C14A7400BF7F4F /* Assets.xcassets in Resources */,
+				4D1B980C33ACA120DE0A0F99 /* Assets.xcassets in Resources */,
+				D69979CFACB2D4E92D771BCE /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		8B87DE8B53B030ABAA01EB24 /* Resources */ = {
+		E0BCF6DB76DDF6FF2BEEF786 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				495BA5BB31ED56CFFAC3782F /* Assets.xcassets in Resources */,
+				558DB6FB7ACD72AA0C51A84C /* Assets.xcassets in Resources */,
+				742DD0D698DA16CDC5B7F5A8 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EB535074ACE7BF36B4A9C782 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				966E81F4832466FE918B8FB9 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		7A2692BBA3706731274B7E00 /* Sources */ = {
+		5519DEFB6D02F18BF09A0A8B /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				E5CA1D9CF93185B83D82EDB3 /* Anchors.swift in Sources */,
-				4B316805592F213538D17833 /* CloudModels.swift in Sources */,
-				4FB20DC57107927CD0608605 /* FluidAudioSpeakerRecognizer.swift in Sources */,
-				AF74FB7E0888A2ABFBE1ECE2 /* KeychainSessionStore.swift in Sources */,
-				11ED5006876EC2F1A78201C8 /* LiveTranscription.swift in Sources */,
-				52690AF218DEDD98F8DE4A66 /* MeetingCue.swift in Sources */,
-				8D67577F2204C19BC7834071 /* MeetingDates.swift in Sources */,
-				35801BD9C146DB8C5591E04B /* MeetingIntelligence.swift in Sources */,
-				8F2F829A247CBCF8DBD6B46C /* MeetingIntents.swift in Sources */,
-				4366FD5654F227CD54E47843 /* MeetingKind.swift in Sources */,
-				A8531C3D8527FC5F458F1284 /* MeetingPreferences.swift in Sources */,
-				9D5A85F97C8CF492EC6C4BDF /* MeetingRecap.swift in Sources */,
-				37A0A3380C60F8FF8EA34CEB /* MeetingRecapView.swift in Sources */,
-				553F5B31D2FD7EB0FA60E759 /* MeetingReminders.swift in Sources */,
-				409740663B7AF516B23CE692 /* MeetingSaving.swift in Sources */,
-				414147871586D1F2D1BA1495 /* MeetingSession.swift in Sources */,
-				454486EC3A9C459A6F3A8921 /* MeetingSnapshot.swift in Sources */,
-				600D71A1EC50E3F5C205EA95 /* MeetingSpeaker.swift in Sources */,
-				D439602DE4230E8C755255E0 /* MeetingViews.swift in Sources */,
-				3312096B0F83F810138C6E8C /* NativeAPI.swift in Sources */,
-				22AA71699AA07AD369806FD7 /* NativePaper.swift in Sources */,
-				C04F5F391EFC1C3598560FFB /* NotebookApp.swift in Sources */,
-				178282A604F4B575ADE41640 /* NotebookSync.swift in Sources */,
-				A164BC5E1B2EE6684E129FC8 /* OnDeviceReadiness.swift in Sources */,
-				6027D678BDBB9A0F86DA5EE2 /* SideleafBrand.swift in Sources */,
-				B29E1437BFB2A915E86F557A /* SideleafShortcuts.swift in Sources */,
-				B575FF881EE83699C7D5A2AA /* VoiceAudioSink.swift in Sources */,
-				C63399BF1662A35FF0125462 /* VoiceProfile.swift in Sources */,
-				C71728FC2513BDD36BC50A70 /* VoiceProfileView.swift in Sources */,
-				51E9A44744DD63CFF8BA4A37 /* WatchLink.swift in Sources */,
-				F57294FE72549A01A12FEF47 /* WatchMessage.swift in Sources */,
+				AC4319F8BBAB361644CD356E /* MeetingControlWidget.swift in Sources */,
+				F560387D84C72E5EE625FB39 /* MeetingCue.swift in Sources */,
+				AA5740B59F8AB691454BDDF8 /* MeetingIntents.swift in Sources */,
+				5D3BAF6968A4332B4DE52A77 /* MeetingKind.swift in Sources */,
+				42EC934E461DE4DE7CB737E1 /* MeetingSnapshot.swift in Sources */,
+				8E4EB4BFF2C51E6B24C58621 /* MeetingSpeaker.swift in Sources */,
+				B63D21313EBA0A7D4099B84D /* MeetingWidget.swift in Sources */,
+				415FD16C80C3D3AAA45AF841 /* SideleafWidgetBundle.swift in Sources */,
+				76D001EB1A83863876CC28CC /* WatchMessage.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		21244E5E74BCD807B05E8557 /* Sources */ = {
+		7BBBD99E2D22872DD6DE7FF0 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				68D00FC9DAB7D43DE5198553 /* AnchorTests.swift in Sources */,
-				4497BB87740188A9B0161FA9 /* CloudDocumentBridgeTests.swift in Sources */,
-				6DD519906DB79808094D927E /* MeetingDatesTests.swift in Sources */,
-				25FD5E7FB124B0CFB7A9457B /* MeetingIntelligenceTests.swift in Sources */,
-				C7FD5C8F913055CCDD324BBE /* MeetingRecapTests.swift in Sources */,
+				59701EC264B88D824A692109 /* Anchors.swift in Sources */,
+				005245A750FC8986036036FD /* CloudModels.swift in Sources */,
+				9B49BC7B82F500D2C10F85DA /* FluidAudioSpeakerRecognizer.swift in Sources */,
+				D5A546926BEAE1078AB59F8B /* KeychainSessionStore.swift in Sources */,
+				D0B3FD18DD419F3B0CE7ADDE /* LiveTranscription.swift in Sources */,
+				03DFA53CA30389F9429F8263 /* MeetingCue.swift in Sources */,
+				CADA42C5119283950DB3F9DE /* MeetingDates.swift in Sources */,
+				1587421622F1A4C69CFE5348 /* MeetingIntelligence.swift in Sources */,
+				E3BFC170F16B50CCEDF5AD5D /* MeetingIntents.swift in Sources */,
+				3C4C0ABC047E51FD3EF8A25C /* MeetingKind.swift in Sources */,
+				CEBF57062927603AD8E04EFF /* MeetingPreferences.swift in Sources */,
+				B43630FCCA1D86AC7976CDE0 /* MeetingRecap.swift in Sources */,
+				4F3EC07B2F3BCA294E2F8F3A /* MeetingRecapView.swift in Sources */,
+				3220CED57D506BEB8DE79B94 /* MeetingReminders.swift in Sources */,
+				9CECA49EF27688CCD6865598 /* MeetingSaving.swift in Sources */,
+				A475828F27B1D3A9199E17D0 /* MeetingSession.swift in Sources */,
+				090FE96C3C602AFFFED15680 /* MeetingSnapshot.swift in Sources */,
+				DEE1B01213E881FA891D7CCB /* MeetingSpeaker.swift in Sources */,
+				36F11E6DA8ADE75E49C11C8C /* MeetingViews.swift in Sources */,
+				091E4DC8EE9BD6784192E984 /* NativeAPI.swift in Sources */,
+				972AAFBFAD1C5B24D011319B /* NativePaper.swift in Sources */,
+				A666377C9D5C876160354E29 /* NotebookApp.swift in Sources */,
+				E594314533D2B68640F694FC /* NotebookSync.swift in Sources */,
+				65298393AF000032E51890FC /* OnDeviceReadiness.swift in Sources */,
+				2E38DA95DA4D4522F8C30373 /* SideleafBrand.swift in Sources */,
+				708DC72D43E8F46D7445AB0C /* SideleafShortcuts.swift in Sources */,
+				856C372118A04DAA198038C9 /* VoiceAudioSink.swift in Sources */,
+				4FE201C56B57A703FF2261B8 /* VoiceProfile.swift in Sources */,
+				FB9CE942EBD0480B1315F184 /* VoiceProfileView.swift in Sources */,
+				A0BC9EFFF2320A7218A97285 /* WatchLink.swift in Sources */,
+				389BCF1EF148451AF1D24D78 /* WatchMessage.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		886176C5D24F4910EB27B8CF /* Sources */ = {
+		B4AC262E65272C1884494D7F /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				88012A2B00B1CCB22B01503C /* MeetingCue.swift in Sources */,
-				33C6051D38EF387A818DF530 /* MeetingIntents.swift in Sources */,
-				CE0416DD95A1609FB543CB39 /* MeetingKind.swift in Sources */,
-				C7AD72D879297AB1095C32EE /* MeetingSnapshot.swift in Sources */,
-				6B36A0D8A8B7893C93DAC944 /* MeetingSpeaker.swift in Sources */,
-				0C5C9AB0334B3F2667A9E1A0 /* SideleafWatchApp.swift in Sources */,
-				8060F7D3DC7565CA0D2D9EBD /* WatchConnection.swift in Sources */,
-				4017AB145D63D2D77A48D293 /* WatchMeetingView.swift in Sources */,
-				52BE3D7DBD8CFFBF64005129 /* WatchMessage.swift in Sources */,
+				4072E9C40EC38766B3A5706B /* MeetingCue.swift in Sources */,
+				6CAD4D90FC53B42E973C03AA /* MeetingIntents.swift in Sources */,
+				6C3EF1651ED98DE0A98E53CF /* MeetingKind.swift in Sources */,
+				1C6991AE4670EA7813ABDC42 /* MeetingSnapshot.swift in Sources */,
+				E1BFDE99C59ACA69C2A62870 /* MeetingSpeaker.swift in Sources */,
+				F148B6B16D35CC7363DFBF6A /* SideleafWatchApp.swift in Sources */,
+				1CFB5BBB26BD9161291A1773 /* WatchConnection.swift in Sources */,
+				B5F14C48EBBD277EFCA23F33 /* WatchMeetingView.swift in Sources */,
+				F3013095AF1C895494B4007F /* WatchMessage.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		9306BD5168E3D87641B40A24 /* Sources */ = {
+		D36EE38AA826DADF32F6313D /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				6F4BBBCFFEC527D6957FB986 /* MeetingControlWidget.swift in Sources */,
-				786C851E2D158F24537B84A2 /* MeetingCue.swift in Sources */,
-				A932873E1BE0218759135545 /* MeetingIntents.swift in Sources */,
-				8A9F6AC9C163D8B7116BC6F4 /* MeetingKind.swift in Sources */,
-				5E97E0A6B09F40056F13B69A /* MeetingSnapshot.swift in Sources */,
-				E18A54EE324EB1B33E62C35F /* MeetingSpeaker.swift in Sources */,
-				592737F6775600F8159E4764 /* MeetingWidget.swift in Sources */,
-				ECA96F4E70EC775690BFAE9F /* SideleafWidgetBundle.swift in Sources */,
-				B5DCB4E5A37EF4A704C20F6F /* WatchMessage.swift in Sources */,
+				9D954CD7505E305CB161E3AF /* AnchorTests.swift in Sources */,
+				A82C458A04E7156B273CCFC7 /* CloudDocumentBridgeTests.swift in Sources */,
+				889F31C4E4D6231CBEDC14C2 /* MeetingDatesTests.swift in Sources */,
+				1E5B5D3F1CA62BD4782BDDC6 /* MeetingIntelligenceTests.swift in Sources */,
+				19C9E491DADED3826934834A /* MeetingRecapTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		4DA2A70580CEB596A8227783 /* PBXTargetDependency */ = {
+		7C87B66594D93A08716B0955 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D5411BC2090ADED5E65D1E9F /* SideleafWatch */;
+			targetProxy = 292E49A372A63479257D6A68 /* PBXContainerItemProxy */;
+		};
+		E09E568364F0324B22A6E18D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A29D22DE479945EC515E4A0B /* SideleafWidget */;
+			targetProxy = 5B7EE7B6CDB4E1024BF18365 /* PBXContainerItemProxy */;
+		};
+		F2EC80189F9A2117BAF67134 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 83C086EEB8B06133382B335D /* Sideleaf */;
-			targetProxy = 3553F6D723B78949679D9D23 /* PBXContainerItemProxy */;
-		};
-		727CB6122F3727DC127397C6 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = DC4C03602B2E5C74D5737852 /* SideleafWidget */;
-			targetProxy = 9DAAE90C236F78B17A6516F5 /* PBXContainerItemProxy */;
-		};
-		10AEEE2F622A71E129744171 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 21D4A57A30F2F17C6DBA8B5F /* SideleafWatch */;
-			targetProxy = 079846ED01E58A6D4380962C /* PBXContainerItemProxy */;
+			targetProxy = 045620023A5DEB7AC5FD124B /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		234AAEA3451584B184988675 /* Release */ = {
+		572A5C2BF4740F9B2803C0F4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CURRENT_PROJECT_VERSION = 19;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Support/Watch-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Sideleaf;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.thinkhale.sideleaf;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.thinkhale.sideleaf.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		6273C30E4D581A6D21D426FF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Support/Sideleaf.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 19;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Support/Sideleaf-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Sideleaf;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Sideleaf transcribes meetings on this device and never saves meeting audio. The optional voice profile you record in settings is kept on this device until you delete it.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Sideleaf transcribes microphone audio on this device into editable meeting notes. Audio is not saved.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.thinkhale.sideleaf;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		64E788E3E8B23793C7DD1684 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CURRENT_PROJECT_VERSION = 19;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Support/Watch-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Sideleaf;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.thinkhale.sideleaf;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.thinkhale.sideleaf.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		81578380FCD8E80A64A52B06 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -572,7 +638,28 @@
 			};
 			name = Release;
 		};
-		4A43692AD8BCEEB8B727C85B /* Debug */ = {
+		984B3811E86403BE915A3A02 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Support/SideleafWidget.entitlements;
+				CURRENT_PROJECT_VERSION = 19;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Support/Widget-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Sideleaf;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.thinkhale.sideleaf.widget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		B7E4299C1620203B0B4201B5 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -630,7 +717,6 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;
@@ -639,126 +725,7 @@
 			};
 			name = Debug;
 		};
-		53F7647C3DFAB7C1AC6C692C /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				GENERATE_INFOPLIST_FILE = YES;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.thinkhale.SideleafTests;
-				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Sideleaf.app/Sideleaf";
-			};
-			name = Debug;
-		};
-		5850913C979F6C941CDB21B8 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CURRENT_PROJECT_VERSION = 8;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Support/Watch-Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Sideleaf;
-				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.thinkhale.sideleaf;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.thinkhale.sideleaf.watchkitapp;
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				SUPPORTS_MACCATALYST = NO;
-				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 26.0;
-			};
-			name = Debug;
-		};
-		5F91DC8040D0B3CE9392992B /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CURRENT_PROJECT_VERSION = 8;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Support/Watch-Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Sideleaf;
-				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.thinkhale.sideleaf;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.thinkhale.sideleaf.watchkitapp;
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				SUPPORTS_MACCATALYST = NO;
-				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 26.0;
-			};
-			name = Release;
-		};
-		99DF1A8500B74593B041E61A /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = Support/Sideleaf.entitlements;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 8;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Support/Sideleaf-Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Sideleaf;
-				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Sideleaf transcribes meetings on this device and never saves meeting audio. The optional voice profile you record in settings is kept on this device until you delete it.";
-				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Sideleaf transcribes microphone audio on this device into editable meeting notes. Audio is not saved.";
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.thinkhale.sideleaf;
-				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Release;
-		};
-		AB755F173E62FFF4A265A577 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = Support/Sideleaf.entitlements;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 8;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Support/Sideleaf-Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Sideleaf;
-				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Sideleaf transcribes meetings on this device and never saves meeting audio. The optional voice profile you record in settings is kept on this device until you delete it.";
-				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Sideleaf transcribes microphone audio on this device into editable meeting notes. Audio is not saved.";
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.thinkhale.sideleaf;
-				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
-		C28449456A5A705A7479770B /* Release */ = {
+		B7FC701CB85B05102459B89D /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -809,7 +776,6 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 6.0;
@@ -818,36 +784,41 @@
 			};
 			name = Release;
 		};
-		C31FB057B2E1F8A060073080 /* Release */ = {
+		C5446E11E2A130C91E24F41B /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = Support/SideleafWidget.entitlements;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Support/Sideleaf.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 19;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Support/Widget-Info.plist;
+				INFOPLIST_FILE = "Support/Sideleaf-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Sideleaf;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Sideleaf transcribes meetings on this device and never saves meeting audio. The optional voice profile you record in settings is kept on this device until you delete it.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Sideleaf transcribes microphone audio on this device into editable meeting notes. Audio is not saved.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.thinkhale.sideleaf.widget;
+				PRODUCT_BUNDLE_IDENTIFIER = com.thinkhale.sideleaf;
 				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};
-		EDD77B7390149974CE8F305B /* Debug */ = {
+		CCDFF61C09A0EB6CCD6DFE50 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = Support/SideleafWidget.entitlements;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 19;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Support/Widget-Info.plist;
+				INFOPLIST_FILE = "Support/Widget-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Sideleaf;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -862,50 +833,67 @@
 			};
 			name = Debug;
 		};
+		EFB4483A5CF776A97D70C0B0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.thinkhale.SideleafTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Sideleaf.app/Sideleaf";
+			};
+			name = Debug;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		1F4E3D13C2320EDA50221924 /* Build configuration list for PBXProject "Sideleaf" */ = {
+		1C0E21C7F9E5161824CAE05B /* Build configuration list for PBXNativeTarget "Sideleaf" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				4A43692AD8BCEEB8B727C85B /* Debug */,
-				C28449456A5A705A7479770B /* Release */,
+				6273C30E4D581A6D21D426FF /* Debug */,
+				C5446E11E2A130C91E24F41B /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		269BCE38B09A812C55342308 /* Build configuration list for PBXNativeTarget "SideleafWatch" */ = {
+		740292D71EE68A23968C8E8D /* Build configuration list for PBXNativeTarget "SideleafWatch" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				5850913C979F6C941CDB21B8 /* Debug */,
-				5F91DC8040D0B3CE9392992B /* Release */,
+				572A5C2BF4740F9B2803C0F4 /* Debug */,
+				64E788E3E8B23793C7DD1684 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		AEDA20A6C34A2BF1772BFB34 /* Build configuration list for PBXNativeTarget "SideleafWidget" */ = {
+		D0A61541ACFF9858164348BB /* Build configuration list for PBXNativeTarget "SideleafWidget" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				EDD77B7390149974CE8F305B /* Debug */,
-				C31FB057B2E1F8A060073080 /* Release */,
+				CCDFF61C09A0EB6CCD6DFE50 /* Debug */,
+				984B3811E86403BE915A3A02 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		BBF1308D89B96946FE898937 /* Build configuration list for PBXNativeTarget "Sideleaf" */ = {
+		E5EA970D96EAD80B06550268 /* Build configuration list for PBXNativeTarget "SideleafTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				AB755F173E62FFF4A265A577 /* Debug */,
-				99DF1A8500B74593B041E61A /* Release */,
+				EFB4483A5CF776A97D70C0B0 /* Debug */,
+				81578380FCD8E80A64A52B06 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		FFC117DDEFED0B0765FB865F /* Build configuration list for PBXNativeTarget "SideleafTests" */ = {
+		FCEE6862E92303CB4B959954 /* Build configuration list for PBXProject "Sideleaf" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				53F7647C3DFAB7C1AC6C692C /* Debug */,
-				234AAEA3451584B184988675 /* Release */,
+				B7E4299C1620203B0B4201B5 /* Debug */,
+				B7FC701CB85B05102459B89D /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
@@ -913,7 +901,7 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		817E34B5BF595496F6AF7001 /* XCRemoteSwiftPackageReference "FluidAudio" */ = {
+		9DE91CB72B5162743DE8AECC /* XCRemoteSwiftPackageReference "FluidAudio" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/FluidInference/FluidAudio.git";
 			requirement = {
@@ -924,9 +912,9 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		B5C01E9372C9880FD5BA06A8 /* FluidAudio */ = {
+		BAE808E156539FF0B8FCA19A /* FluidAudio */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 817E34B5BF595496F6AF7001 /* XCRemoteSwiftPackageReference "FluidAudio" */;
+			package = 9DE91CB72B5162743DE8AECC /* XCRemoteSwiftPackageReference "FluidAudio" */;
 			productName = FluidAudio;
 		};
 /* End XCSwiftPackageProductDependency section */

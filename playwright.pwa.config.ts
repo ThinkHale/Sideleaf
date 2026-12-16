@@ -8,6 +8,8 @@ export default defineConfig({
   workers: 1,
   reporter: 'list',
   use: {
+    // Dates in the tests are written in UTC.
+    timezoneId: 'UTC',
     baseURL: 'http://127.0.0.1:4173',
     browserName: 'chromium',
     viewport: { width: 1180, height: 820 },

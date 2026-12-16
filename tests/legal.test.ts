@@ -127,7 +127,7 @@ describe.sequential('versioned legal acceptance', () => {
     expect(response.status).toBe(200);
     expect((await response.json()).legal).toMatchObject({
       termsVersion: CURRENT_TERMS_VERSION,
-      effectiveAt: '2026-09-09',
+      effectiveAt: '2026-12-15',
       termsUrl: `${origin}/terms`,
       privacyUrl: `${origin}/privacy`,
     });

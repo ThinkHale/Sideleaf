@@ -633,6 +633,7 @@ private struct NativeAccountSheet: View {
     @State private var acceptedTerms = false
     @State private var recordingLawAcknowledged = false
     @State private var working = false
+    @State private var resetEmailSentTo: String?
     @State private var confirmAdoption = false
     @State private var confirmAccountDeletion = false
 
@@ -776,6 +777,24 @@ private struct NativeAccountSheet: View {
                     || working
                     || sync.configuration?.passwordAuth == false
             )
+            if mode == .signIn, sync.configuration?.passwordReset == true {
+                Button("Forgot password?") {
+                    let address = email.trimmingCharacters(in: .whitespacesAndNewlines)
+                    run {
+                        if await sync.requestPasswordReset(email: address) {
+                            resetEmailSentTo = address
+                        }
+                        // Stay on this sheet: the new password is chosen in the browser.
+                        return false
+                    }
+                }
+                .disabled(working || !email.contains("@"))
+                if let resetEmailSentTo {
+                    Text("If \(resetEmailSentTo) has a Sideleaf account, a link to choose a new password is on its way. It works for one hour.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            }
         } footer: {
             Text("Your session is kept in this device's Keychain. Sideleaf server credentials are never stored in the app.")
         }

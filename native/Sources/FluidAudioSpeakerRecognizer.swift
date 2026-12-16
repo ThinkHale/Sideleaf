@@ -13,8 +13,7 @@ import os
 ///     diarizer.initialize(models: models)
 ///     try diarizer.addAudio(chunk, sourceSampleRate: 16_000)
 ///     if let update = try diarizer.process() { update.finalizedSegments }
-///     try diarizer.enrollSpeaker(withAudio: chunk, named: "You",
-///                                overwritingAssignedSpeakerName: nil)
+///     try diarizer.enrollSpeaker(withAudio: chunk, named: "You")
 ///
 /// Sortformer is the right shape for a meeting: four stable speaker slots, so
 /// identities hold across a conversation instead of being renumbered.
@@ -130,7 +129,17 @@ final class FluidAudioSpeakerRecognizer: SpeakerRecognizing {
         guard profile != nil else { return }
         await prepare()
         guard state.isReady else { return }
-        await engine.beginMeeting()
+        // The model counts time from the last enrolment. Starting each meeting
+        // from a fresh one keeps its clock on this meeting's, and forgets the
+        // voices from the last.
+        guard let samples = VoiceProfileStore.samples(), !samples.isEmpty else { return }
+        do {
+            try await engine.enroll(samples)
+        } catch {
+            log.error("voice attribution unavailable: \(error.localizedDescription, privacy: .public)")
+            state = .unavailable(error.localizedDescription)
+            return
+        }
         drainTask?.cancel()
         drainTask = Task { [weak self] in
             while !Task.isCancelled {
@@ -144,7 +153,6 @@ final class FluidAudioSpeakerRecognizer: SpeakerRecognizing {
     func endMeeting() {
         drainTask?.cancel()
         drainTask = nil
-        Task { await engine.endMeeting() }
     }
 
     func speaker(during window: ClosedRange<TimeInterval>) -> MeetingSpeaker {
@@ -193,28 +201,28 @@ private actor DiarizationEngine {
     /// Sortformer's input rate.
     static let modelSampleRate: Double = 16_000
 
+    private var models: SortformerModels?
     private var diarizer: SortformerDiarizer?
 
     func load() async throws {
-        guard diarizer == nil else { return }
-        let models = try await SortformerModels.loadFromHuggingFace(config: .default)
+        guard models == nil else { return }
+        models = try await SortformerModels.loadFromHuggingFace(config: .default)
+    }
+
+    /// Starts a new listening session that knows one voice. The models are
+    /// reused; the speakers and the timeline are not.
+    func enroll(_ samples: [Float]) throws {
+        guard let models else { throw VoiceEnrollmentFailure.modelsUnavailable("No model loaded.") }
         let diarizer = SortformerDiarizer()
         diarizer.initialize(models: models)
+        guard try diarizer.enrollSpeaker(
+            withAudio: samples,
+            named: VoiceProfile.speakerName
+        ) != nil else {
+            throw VoiceEnrollmentFailure.failed("No speech was heard in the recording.")
+        }
         self.diarizer = diarizer
     }
-
-    func enroll(_ samples: [Float]) throws {
-        guard let diarizer else { throw VoiceEnrollmentFailure.modelsUnavailable("No model loaded.") }
-        try diarizer.enrollSpeaker(
-            withAudio: samples,
-            named: VoiceProfile.speakerName,
-            overwritingAssignedSpeakerName: nil
-        )
-    }
-
-    func beginMeeting() {}
-
-    func endMeeting() {}
 
     func reset() {
         diarizer = nil
@@ -226,16 +234,17 @@ private actor DiarizationEngine {
         sampleRate: Double
     ) throws -> [FluidAudioSpeakerRecognizer.SpeakerSpan] {
         guard let diarizer else { return [] }
-        try diarizer.addAudio(samples, sourceSampleRate: Int(sampleRate.rounded()))
+        try diarizer.addAudio(samples, sourceSampleRate: sampleRate)
         guard let update = try diarizer.process() else { return [] }
+        let speakers = diarizer.timeline.speakers
         return update.finalizedSegments.map { segment in
             FluidAudioSpeakerRecognizer.SpeakerSpan(
-                start: TimeInterval(segment.startTimeSeconds),
-                end: TimeInterval(segment.endTimeSeconds),
-                // The library names enrolled speakers and numbers the rest.
-                // Whatever it returns is compared against the name Sideleaf
-                // enrolled you under.
-                identifier: String(describing: segment.speakerId)
+                start: TimeInterval(segment.startTime),
+                end: TimeInterval(segment.endTime),
+                // Segments carry a slot number. Only the slot you were enrolled
+                // in has a name; everyone else keeps their number.
+                identifier: speakers[segment.speakerIndex]?.name
+                    ?? "Speaker \(segment.speakerIndex + 1)"
             )
         }
     }

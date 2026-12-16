@@ -80,6 +80,13 @@ npm run deploy:aws
 
 Functions read secrets when a new execution environment starts. Every deploy starts new ones, which is why a deploy follows a credential change.
 
+### Enabling password reset email
+
+1. `npm run deploy:aws -- EmailDomain=example.com` creates the Amazon SES identity. The stack outputs list three CNAME records.
+2. Add those records to the domain's DNS and wait for SES to show the domain as verified.
+3. Ask AWS for SES production access. Until it is granted, SES only delivers to addresses verified in the same account.
+4. `npm run deploy:aws -- EmailReady=true` turns the feature on. Mail is sent from `sideleaf@<EmailDomain>`.
+
 ### Enabling capture
 
 Deploy with `CaptureWatchdogEnabled=true` first. That turns on the schedule: each minute the watchdog calls `GET /api/capture/maintenance` twice, 30 seconds apart, with the generated bearer secret. Confirm in the watchdog function's log group that calls return 200, then deploy with `CaptureEnabled=true`. The API still fails closed unless a healthy maintenance call happened within the last 90 seconds.

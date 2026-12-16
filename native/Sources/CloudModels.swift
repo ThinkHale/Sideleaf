@@ -156,6 +156,8 @@ struct CloudConfiguration: Codable, Equatable, Sendable {
 
     let name: String
     let passwordAuth: Bool
+    /// Missing from servers that predate password reset.
+    var passwordReset: Bool?
     let googleAuth: Bool
     let capture: Capture
     let legal: CloudLegalMetadata

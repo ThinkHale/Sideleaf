@@ -93,7 +93,7 @@ enum VoiceProfileStore {
             appropriateFor: nil,
             create: true
         )
-        let folder = base.appendingPathComponent(folderName, isDirectory: true)
+        var folder = base.appendingPathComponent(folderName, isDirectory: true)
         if !FileManager.default.fileExists(atPath: folder.path) {
             try FileManager.default.createDirectory(
                 at: folder,
@@ -101,6 +101,11 @@ enum VoiceProfileStore {
                 attributes: [.protectionKey: FileProtectionType.complete]
             )
         }
+        // Sideleaf says this recording stays on the device, and a backup would
+        // take it elsewhere.
+        var values = URLResourceValues()
+        values.isExcludedFromBackup = true
+        try folder.setResourceValues(values)
         return folder
     }
 

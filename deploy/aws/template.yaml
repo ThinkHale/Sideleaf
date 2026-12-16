@@ -47,6 +47,15 @@ Parameters:
   GoogleClientId:
     Type: String
     Default: ''
+  EmailDomain:
+    Type: String
+    Default: ''
+    Description: Domain that password reset email is sent from. Empty turns password reset off.
+  EmailReady:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['true', 'false']
+    Description: Set to true once Amazon SES has verified EmailDomain and allows sending to anyone.
   FreeMonthlyMinutes:
     Type: Number
     Default: 120
@@ -68,6 +77,8 @@ Parameters:
 
 Conditions:
   HasDomain: !Not [!Equals [!Ref DomainName, '']]
+  HasEmail: !Not [!Equals [!Ref EmailDomain, '']]
+  EmailOn: !And [!Condition HasEmail, !Equals [!Ref EmailReady, 'true']]
   WatchdogOn: !Equals [!Ref CaptureWatchdogEnabled, 'true']
   CutoverOn: !Equals [!Ref Cutover, 'true']
 
@@ -207,6 +218,15 @@ Resources:
       Description: Connection URL of the previous database, needed only while data is moved
       SecretString: '{"url":""}'
 
+  # ------------------------------------------------------------------ email
+  # Password reset messages. SES signs them once the DKIM records in the stack
+  # outputs exist in the domain's DNS.
+  EmailIdentity:
+    Type: AWS::SES::EmailIdentity
+    Condition: HasEmail
+    Properties:
+      EmailIdentity: !Ref EmailDomain
+
   # -------------------------------------------------------------------- API
   ApiLogs:
     Type: AWS::Logs::LogGroup
@@ -230,7 +250,8 @@ Resources:
                 Resource: !GetAtt ApiLogs.Arn
               - Effect: Allow
                 Action: secretsmanager:GetSecretValue
-                Resource: [!Ref AuthSecret, !Ref WatchdogSecret, !Ref OriginSecret, !Ref ProviderSecret]
+                Resource:
+                  [!Ref AuthSecret, !Ref WatchdogSecret, !Ref OriginSecret, !Ref ProviderSecret]
               - Effect: Allow
                 Action: ssm:GetParameter
                 Resource: !Sub arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${AWS::StackName}/app-origin
@@ -238,6 +259,13 @@ Resources:
               - Effect: Allow
                 Action: rds-db:connect
                 Resource: !Sub arn:${AWS::Partition}:rds-db:${AWS::Region}:${AWS::AccountId}:dbuser:${Database.DbiResourceId}/sideleaf_runtime
+              - !If
+                - EmailOn
+                - Effect: Allow
+                  Action: ses:SendEmail
+                  Resource: !Sub arn:${AWS::Partition}:ses:${AWS::Region}:${AWS::AccountId}:identity/${EmailDomain}
+                  Condition: { StringEquals: { ses:FromAddress: !Sub 'sideleaf@${EmailDomain}' } }
+                - !Ref AWS::NoValue
   ApiFunction:
     Type: AWS::Lambda::Function
     Properties:
@@ -256,10 +284,15 @@ Resources:
           NODE_ENV: production
           DATABASE_URL: !Sub postgresql://sideleaf_runtime@${Database.Endpoint.Address}:${Database.Endpoint.Port}/sideleaf?sslmode=verify-full&sslrootcert=server/certs/aws-rds-global-bundle.pem
           DATABASE_IAM_AUTH: 'true'
-          SIDELEAF_SECRET_IDS: !Join [',', [!Ref AuthSecret, !Ref WatchdogSecret, !Ref OriginSecret, !Ref ProviderSecret]]
+          SIDELEAF_SECRET_IDS:
+            !Join [
+              ',',
+              [!Ref AuthSecret, !Ref WatchdogSecret, !Ref OriginSecret, !Ref ProviderSecret],
+            ]
           SIDELEAF_ORIGIN_PARAMETER: !Sub /${AWS::StackName}/app-origin
           SIDELEAF_CONFIG_VERSION: !Ref ConfigVersion
           ENABLE_PASSWORD_AUTH: !Ref EnablePasswordAuth
+          EMAIL_FROM: !If [EmailOn, !Sub 'Sideleaf <sideleaf@${EmailDomain}>', '']
           CAPTURE_ENABLED: !Ref CaptureEnabled
           CAPTURE_WATCHDOG_ENABLED: !Ref CaptureWatchdogEnabled
           STRIPE_MODE: !Ref StripeMode
@@ -546,9 +579,22 @@ Resources:
     Properties:
       Name: !Sub /${AWS::StackName}/app-origin
       Type: String
-      Value: !If [HasDomain, !Sub 'https://${DomainName}', !Sub 'https://${Distribution.DomainName}']
+      Value:
+        !If [HasDomain, !Sub 'https://${DomainName}', !Sub 'https://${Distribution.DomainName}']
 
 Outputs:
+  EmailDkimRecord1:
+    Condition: HasEmail
+    Description: CNAME name and value to add to the email domain's DNS
+    Value: !Sub '${EmailIdentity.DkimDNSTokenName1} CNAME ${EmailIdentity.DkimDNSTokenValue1}'
+  EmailDkimRecord2:
+    Condition: HasEmail
+    Description: CNAME name and value to add to the email domain's DNS
+    Value: !Sub '${EmailIdentity.DkimDNSTokenName2} CNAME ${EmailIdentity.DkimDNSTokenValue2}'
+  EmailDkimRecord3:
+    Condition: HasEmail
+    Description: CNAME name and value to add to the email domain's DNS
+    Value: !Sub '${EmailIdentity.DkimDNSTokenName3} CNAME ${EmailIdentity.DkimDNSTokenValue3}'
   AppOrigin:
     Value: !GetAtt OriginParameter.Value
   DistributionId:

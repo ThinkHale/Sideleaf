@@ -181,6 +181,11 @@ export function Auth({
               </button>
             </form>
           )}
+          {config.passwordReset && !register && (
+            <a className="auth-forgot" href="/reset-password">
+              Forgot your password?
+            </a>
+          )}
           {config.googleAuth && (
             <button
               onClick={() => authClient.signIn.social({ provider: 'google', callbackURL: '/' })}

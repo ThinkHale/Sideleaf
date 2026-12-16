@@ -786,6 +786,7 @@ private actor LegalRaceAPI: NativeAPIProviding {
     func cachedAcceptedTermsVersion() async throws -> String? { legalTestMetadata.termsVersion }
     func restoreSession() async throws -> CloudIdentity? { identity }
     func signIn(email: String, password: String) async throws -> CloudIdentity { identity }
+    func requestPasswordReset(email: String) async throws {}
     func createAccount(name: String, email: String, password: String) async throws -> CloudIdentity {
         identity
     }
@@ -914,6 +915,7 @@ private actor RestoreVersionRaceAPI: NativeAPIProviding {
         }
     }
     func signIn(email: String, password: String) async throws -> CloudIdentity { identity }
+    func requestPasswordReset(email: String) async throws {}
     func createAccount(name: String, email: String, password: String) async throws -> CloudIdentity {
         identity
     }
@@ -964,6 +966,7 @@ private actor LegalFlowAPI: NativeAPIProviding {
     func cachedAcceptedTermsVersion() async throws -> String? { nil }
     func restoreSession() async throws -> CloudIdentity? { identity }
     func signIn(email: String, password: String) async throws -> CloudIdentity { identity }
+    func requestPasswordReset(email: String) async throws {}
     func createAccount(name: String, email: String, password: String) async throws -> CloudIdentity {
         createAccountCalls += 1
         return identity
@@ -1018,6 +1021,7 @@ private actor AccountDeletionAPI: NativeAPIProviding {
     func cachedAcceptedTermsVersion() async throws -> String? { legalTestMetadata.termsVersion }
     func restoreSession() async throws -> CloudIdentity? { identity }
     func signIn(email: String, password: String) async throws -> CloudIdentity { identity }
+    func requestPasswordReset(email: String) async throws {}
     func createAccount(name: String, email: String, password: String) async throws -> CloudIdentity {
         identity
     }
@@ -1155,9 +1159,14 @@ final class NotebookSyncLegalTests: XCTestCase {
         XCTAssertEqual(createAccountCalls, 0)
     }
 
+    /// A context does not keep its container alive, and SwiftData traps when a
+    /// context outlives it.
+    private var containers: [ModelContainer] = []
+
     private func makeContext(ownerID: String?) throws -> (ModelContext, LocalPage) {
         let configuration = ModelConfiguration(isStoredInMemoryOnly: true)
         let container = try ModelContainer(for: LocalPage.self, configurations: configuration)
+        containers.append(container)
         let context = container.mainContext
         let page = LocalPage(title: "Device copy")
         page.ownerUserID = ownerID
@@ -1581,9 +1590,14 @@ final class NotebookSyncLegalRaceTests: XCTestCase {
         XCTAssertFalse(sync.canUseLiveTranscription)
     }
 
+    /// A context does not keep its container alive, and SwiftData traps when a
+    /// context outlives it. The app's scene holds its container; a test must too.
+    private var containers: [ModelContainer] = []
+
     private func makeContext() throws -> ModelContext {
         let configuration = ModelConfiguration(isStoredInMemoryOnly: true)
         let container = try ModelContainer(for: LocalPage.self, configurations: configuration)
+        containers.append(container)
         return container.mainContext
     }
 }
@@ -1613,6 +1627,7 @@ private actor StaleRefreshAPI: NativeAPIProviding {
     func cachedAcceptedTermsVersion() async throws -> String? { legalTestMetadata.termsVersion }
     func restoreSession() async throws -> CloudIdentity? { identity }
     func signIn(email: String, password: String) async throws -> CloudIdentity { identity }
+    func requestPasswordReset(email: String) async throws {}
     func createAccount(name: String, email: String, password: String) async throws -> CloudIdentity {
         identity
     }
