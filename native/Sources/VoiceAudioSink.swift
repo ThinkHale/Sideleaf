@@ -155,3 +155,18 @@ enum VoiceAudioResampler {
         return Array(UnsafeBufferPointer(start: converted, count: Int(destination.frameLength)))
     }
 }
+
+/// Checks a microphone format before a tap is installed with it.
+///
+/// `installTap` raises an Objective-C exception, which Swift cannot catch, when the
+/// format it is given does not match the hardware's sample rate. Checking first turns
+/// that into an ordinary error.
+enum MicrophoneTapFormat {
+    static func usable(hardware: AVAudioFormat, output: AVAudioFormat) -> AVAudioFormat? {
+        guard hardware.sampleRate > 0, hardware.channelCount > 0,
+              output.sampleRate > 0, output.channelCount > 0,
+              hardware.sampleRate == output.sampleRate
+        else { return nil }
+        return output
+    }
+}

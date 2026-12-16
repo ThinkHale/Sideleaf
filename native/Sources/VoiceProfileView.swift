@@ -37,20 +37,25 @@ final class VoiceEnrollmentRecorder {
             return .failure(.microphoneDenied)
         }
 
-        let engine = AVAudioEngine()
-        self.engine = engine
-        let input = engine.inputNode
-        let format = input.outputFormat(forBus: 0)
-        guard format.sampleRate > 0, format.channelCount > 0 else {
-            teardown()
-            return .failure(.failed("This device offered no microphone input."))
-        }
-        sink.reset()
-        sink.prepare(sampleRate: format.sampleRate)
-
         do {
+            // The session comes first. Activating it can move the microphone to a headset with a
+            // different sample rate, and a tap installed with the earlier format ends the app.
             try audioSession.setCategory(.record, mode: .spokenAudio, options: .allowBluetoothHFP)
             try audioSession.setActive(true)
+
+            let engine = AVAudioEngine()
+            self.engine = engine
+            let input = engine.inputNode
+            guard let format = MicrophoneTapFormat.usable(
+                hardware: input.inputFormat(forBus: 0),
+                output: input.outputFormat(forBus: 0)
+            ) else {
+                teardown()
+                phase = .idle
+                return .failure(.failed("This device offered no microphone input."))
+            }
+            sink.reset()
+            sink.prepare(sampleRate: format.sampleRate)
             input.installTap(onBus: 0, bufferSize: 4_096, format: format) {
                 @Sendable [sink] buffer, _ in
                 sink.receive(buffer)
@@ -59,6 +64,7 @@ final class VoiceEnrollmentRecorder {
             try engine.start()
         } catch {
             teardown()
+            phase = .idle
             return .failure(.failed(error.localizedDescription))
         }
 

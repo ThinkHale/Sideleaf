@@ -141,8 +141,12 @@ final class LiveTranscription {
 
             engineReconnects = 0
             lastEngineReconnect = nil
-            installInterruptionObservers(for: id)
             try configureAudioSession()
+            // An engine remembers the microphone format it first saw. One kept from an earlier
+            // meeting can be out of date once headphones connect or disconnect, so each meeting
+            // starts with a new one. It is created before the observers, which watch it.
+            replaceStoppedAudioEngine()
+            installInterruptionObservers(for: id)
             try startAudioEngine(with: bridge)
             try ensureCurrentRun(id)
 
@@ -329,12 +333,10 @@ final class LiveTranscription {
             tapInstalled = false
             tapFormat = nil
         }
-        let hardwareFormat = input.inputFormat(forBus: 0)
-        guard hardwareFormat.sampleRate > 0, hardwareFormat.channelCount > 0 else {
-            throw LiveTranscriptionError.noAudioInput
-        }
-        let format = input.outputFormat(forBus: 0)
-        guard format.sampleRate > 0, format.channelCount > 0 else {
+        guard let format = MicrophoneTapFormat.usable(
+            hardware: input.inputFormat(forBus: 0),
+            output: input.outputFormat(forBus: 0)
+        ) else {
             throw LiveTranscriptionError.noAudioInput
         }
         let tapBufferSize = AVAudioFrameCount(
@@ -874,6 +876,20 @@ final class LiveTranscription {
             self.cleanupQuarantineTask = nil
             self.cleanupQuarantineID = nil
         }
+    }
+
+    /// Only for use between meetings, when the previous engine is stopped and has no tap.
+    private func replaceStoppedAudioEngine() {
+        if !audioEngineIsInvalidated {
+            if tapInstalled {
+                audioEngine.inputNode.removeTap(onBus: 0)
+            }
+            audioEngine.stop()
+        }
+        audioEngine = AVAudioEngine()
+        audioEngineIsInvalidated = false
+        tapInstalled = false
+        tapFormat = nil
     }
 
     private func rebuildAudioEngineIfNeeded() {
